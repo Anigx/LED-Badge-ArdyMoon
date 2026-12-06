@@ -76,7 +76,7 @@ Die Prüfsummen aller Dateien stehen in `SHA256SUMS.txt` im Release.
 
 ### 2. Erster Start
 
-1. Badge einschalten. Es öffnet den Access Point **`LED-Badge`** (Standard, ohne Passwort, sofern nicht in der WebUI geändert).
+1. Badge einschalten. Es öffnet den Access Point **`LED-Badge`** – ab Werk **ohne Passwort**. Name und Passwort lassen sich in der WebUI ändern; ein dort gesetztes AP-Passwort bleibt nach dem Neustart erhalten.
 2. Mit dem Handy verbinden und `http://192.168.4.1` oder `http://badge.local` öffnen.
 3. Unter **Netzwerk** die WLAN-Zugangsdaten eintragen. Danach ist das Badge im Heimnetz erreichbar.
 
