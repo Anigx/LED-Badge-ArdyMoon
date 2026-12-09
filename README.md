@@ -2,10 +2,12 @@
 
 **ESP32-S3-LED-Namensschild mit 75 RGB-LEDs, 2,9"-E-Paper, WebUI und Android-App.**
 
+Projekt und Gerät heißen **LED-Badge ArdyMoon**, die Android-App heißt **LED-Badge**.
+
 [**Release v1.6.3**](https://github.com/Anigx/LED-Badge-ArdyMoon/releases/latest) · [**Wiki**](https://github.com/Anigx/LED-Badge-ArdyMoon/wiki) · Firmware **1.6.3** · App **1.4.12+32**
 
 <p align="center">
-  <img src="assets/badge.svg" alt="ArdyMoon Badge" width="760">
+  <img src="assets/badge.png" alt="LED-Badge ArdyMoon" width="760">
 </p>
 
 | LEDs & Dichte | Modi | Display | Gerät |
@@ -24,13 +26,13 @@
 
 ## Flashen
 
-1. [Release](https://github.com/Anigx/LED-Badge-ArdyMoon/releases/latest) herunterladen: `ArdyMoon-1.6.3-full.bin`
+1. [Release](https://github.com/Anigx/LED-Badge-ArdyMoon/releases/latest) herunterladen: `LED-Badge-ArdyMoon-1.6.3-full.bin`
 2. **BOOT** halten, **RESET** drücken, **BOOT** loslassen.
 3. Flashen:
 
 ```bash
 pip install esptool
-python -m esptool --chip esp32s3 -p COM5 -b 460800 write_flash --flash_mode dio 0x0 ArdyMoon-1.6.3-full.bin
+python -m esptool --chip esp32s3 -p COM5 -b 460800 write_flash --flash_mode dio 0x0 LED-Badge-ArdyMoon-1.6.3-full.bin
 ```
 
 4. **Akku anschließen**, dann das Badge einschalten. Ohne Akku startet es nicht zuverlässig.
