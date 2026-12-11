@@ -1,12 +1,12 @@
 # Lizenzen
 
-Stand: 2026-12-09 (Release 1.6.3).
+Stand: 2026-12-11 (Release 1.6.4).
 
 ## Projekt
 
 Der **eigene Code** dieses Projekts steht seit 2026-12-09 unter der **MIT-Lizenz** ([LICENSE](LICENSE), Copyright (c) 2026 Anigx). Die MIT-Lizenz gilt nur für die eigenen Dateien und ersetzt nicht die Bedingungen der unten gelisteten Fremdkomponenten.
 
-Dieses Repository (`Anigx/LED-Badge-ArdyMoon`) enthält **Dokumentation und Release-Assets**, nicht den Quelltext von Firmware und App. Die Release-Assets seit 1.6.3 enthalten deshalb **kein Quelltext-Archiv**; frühere Releases bis 1.6.0 lieferten `ArdyMoon-<Version>-source.tar.gz` (die Dateinamen dieser älteren Releases bleiben unverändert).
+Dieses Repository (`Anigx/LED-Badge-ArdyMoon`) enthält **Dokumentation und Release-Assets**, nicht den Quelltext von Firmware und App. Die Release-Assets seit 1.6.3 enthalten deshalb **kein Quelltext-Archiv**, seit 1.6.4 bestehen sie nur aus Firmware, App und Prüfsummen (auch ohne Doku-Archiv); frühere Releases bis 1.6.0 lieferten `ArdyMoon-<Version>-source.tar.gz` (die Dateinamen dieser älteren Releases bleiben unverändert).
 
 ## Fremdbibliotheken der Firmware
 
