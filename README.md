@@ -4,7 +4,7 @@
 
 Projekt und Gerät heißen **LED-Badge ArdyMoon**, die Android-App heißt **LED-Badge**.
 
-[**Release v1.6.4**](https://github.com/Anigx/LED-Badge-ArdyMoon/releases/latest) · [**Wiki**](https://github.com/Anigx/LED-Badge-ArdyMoon/wiki) · Firmware **1.6.4** · App **1.4.14+34**
+[**Release v1.7.0**](https://github.com/Anigx/LED-Badge-ArdyMoon/releases/latest) · [**Wiki**](https://github.com/Anigx/LED-Badge-ArdyMoon/wiki) · Firmware **1.7.0** · App **1.5.0+35**
 
 <p align="center">
   <img src="assets/badge.png" alt="LED-Badge ArdyMoon" width="760">
@@ -17,6 +17,7 @@ Projekt und Gerät heißen **LED-Badge ArdyMoon**, die Android-App heißt **LED-
 ## Features
 
 - 25 LED-Modi inkl. musikreaktiv
+- **Live-Vorschau:** Die LEDs-Seite der App zeigt in Echtzeit, wie das Badge leuchtet, samt Status-LEDs, angestecktem USB-Kabel und Lade-LED
 - **Effektdichte:** ein Regler bestimmt, wie viele LEDs in den sieben Funkel-Modi gleichzeitig leuchten
 - **Farbspektrum:** Haupt- und Akzentfarbe stufenlos über Farbton und Sättigung (Sättigung 0 = Weiß)
 - 2,9"-E-Paper mit Name, Text und **Bild**: jedes gängige Bild wird in der App zugeschnitten, als **Massiv** (geschlossene Flächen, für Logos und Grafiken) oder **Foto** (Punktraster) in Schwarz-Weiß umgerechnet und per Bluetooth übertragen
@@ -26,13 +27,13 @@ Projekt und Gerät heißen **LED-Badge ArdyMoon**, die Android-App heißt **LED-
 
 ## Flashen
 
-1. [Release](https://github.com/Anigx/LED-Badge-ArdyMoon/releases/latest) herunterladen: `LED-Badge-ArdyMoon-1.6.4-full.bin`
+1. [Release](https://github.com/Anigx/LED-Badge-ArdyMoon/releases/latest) herunterladen: `LED-Badge-ArdyMoon-1.7.0-full.bin`
 2. **BOOT** halten, **RESET** drücken, **BOOT** loslassen.
 3. Flashen:
 
 ```bash
 pip install esptool
-python -m esptool --chip esp32s3 -p COM5 -b 460800 write_flash --flash_mode dio 0x0 LED-Badge-ArdyMoon-1.6.4-full.bin
+python -m esptool --chip esp32s3 -p COM5 -b 460800 write_flash --flash_mode dio 0x0 LED-Badge-ArdyMoon-1.7.0-full.bin
 ```
 
 4. **Akku anschließen**, dann das Badge einschalten. Ohne Akku startet es nicht zuverlässig.
@@ -43,13 +44,14 @@ Nur für **ESP32-S3 mit 8 MB Flash**. Einzeldateien (mit `--flash_mode dio`) und
 
 **DIO ist Pflicht.** Seit Firmware 1.6.3 tragen Bootloader **und** App den Flash-Modus DIO. Bis 1.6.2 trug nur der Bootloader DIO, das App-Image aber QIO; ein Board lief damit in einen Dauerreset. Deshalb immer `--flash_mode dio` angeben, auch bei Einzeldateien.
 
-## Neu in 1.6.4
+## Neu in 1.7.0
 
-- **Bilder ohne Punktraster:** In der App gibt es beim Bild den Schalter **Massiv | Foto**. Massiv (Standard) füllt Flächen komplett aus, ideal für Logos. Foto behält das Raster für echte Fotos.
-- **Badge wird gefunden:** Auf manchen Platinen war das Badge für Handy und PC unsichtbar. Das ist behoben.
-- **Änderungen bleiben gespeichert:** „Auf Badge anwenden“ speicherte auf manchen Platinen nichts. Das ist behoben.
+- **Live-Vorschau:** Auf der LEDs-Seite siehst du das Badge so, wie es gerade leuchtet: LED-Ring, Status-LEDs, angestecktes USB-Kabel und die Lade-LED.
+- **Bild entfernen:** „Bild entfernen“ und „Display leeren“ wirken jetzt direkt am Badge.
+- **Langer Text:** Die Beschreibung läuft nicht mehr unter das Bild und darf bis zu drei Zeilen haben.
+- **Aufgeräumte App:** weniger Text, übersichtlichere Seiten.
 
-Dateien und Download: [Release v1.6.4](https://github.com/Anigx/LED-Badge-ArdyMoon/releases/latest).
+Dateien und Download: [Release v1.7.0](https://github.com/Anigx/LED-Badge-ArdyMoon/releases/latest).
 
 ## Hinweise
 
