@@ -45,11 +45,11 @@ Nur für **ESP32-S3 mit 8 MB Flash**. Einzeldateien (mit `--flash_mode dio`) und
 
 ## Neu in 1.6.4
 
-- **Badge war auf manchen Platinen unsichtbar:** Das WLAN startete parallel zur Bluetooth-Initialisierung. Auf einer von zwei baugleichen Platinen sendete der Bluetooth-Controller dadurch nichts, obwohl die Firmware „Advertising aktiv“ meldete. Das WLAN startet jetzt erst nach Bluetooth.
-- **Einstellungen und Display-Inhalte werden gespeichert:** Die Firmware wurde mit Bibliotheken für einen anderen Flash-Modus gebaut, als im Image steht (DIO). Auf einer Platine las sie den Flash dadurch falsch, das Dateisystem ließ sich nicht einbinden, und „Auf Badge anwenden“ speicherte nichts. Die Bibliotheken passen jetzt zum DIO-Modus. Auf einem Board, dessen Dateisystem bisher nicht lief, wird es beim ersten Start einmalig neu angelegt (rund 10 Sekunden).
-- **App 1.4.14+34: Bilder massiv statt Punktraster.** Beim Bild gibt es einen Umschalter **Massiv | Foto**. Massiv (Standard) macht jede nicht fast weiße Farbe schwarz, ohne Punktmuster, für Logos und Grafiken. Foto behält das bisherige Raster. Die WebUI rechnet Bilder weiterhin als Raster um.
+- **Bilder ohne Punktraster:** In der App gibt es beim Bild den Schalter **Massiv | Foto**. Massiv (Standard) füllt Flächen komplett aus, ideal für Logos. Foto behält das Raster für echte Fotos.
+- **Badge wird gefunden:** Auf manchen Platinen war das Badge für Handy und PC unsichtbar. Das ist behoben.
+- **Änderungen bleiben gespeichert:** „Auf Badge anwenden“ speicherte auf manchen Platinen nichts. Das ist behoben.
 
-Zuvor in 1.6.3: DIO als Build-Default, System-Log mit 32 Zeilen, strengere Bildprüfung, Skia/OpenGL statt Impeller in der App. Details und Dateiliste: [Release v1.6.4](https://github.com/Anigx/LED-Badge-ArdyMoon/releases/latest).
+Dateien und Download: [Release v1.6.4](https://github.com/Anigx/LED-Badge-ArdyMoon/releases/latest).
 
 ## Hinweise
 
