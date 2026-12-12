@@ -1,0 +1,100 @@
+# Changelog
+
+Die öffentlichen Releases liegen unter [Releases](https://github.com/Anigx/LED-Badge-ArdyMoon/releases). Ältere Versionen vor 1.5.6 waren interne Entwicklungsstände ohne öffentliches Release.
+
+## 1.7.0 – 2026-12-11
+
+Firmware **1.7.0**, App **1.5.0+35** ([Release](https://github.com/Anigx/LED-Badge-ArdyMoon/releases/tag/v1.7.0)). Assets: `LED-Badge-ArdyMoon-1.7.0-full.bin`, `LED-Badge-1.5.0+35.apk`.
+
+**Firmware**
+
+- **Live-Bild der LEDs:** Eine neue Bluetooth-Characteristic (`0x37`) sendet den aktuellen LED-Zustand mit rund 10 Bildern pro Sekunde, nur solange die App zusieht.
+- **Bild entfernen:** `0x36` löscht das gespeicherte Display-Bild; die WebUI-Route `/delete-image` nutzt denselben Weg.
+- **Textumbruch:** Lange Beschreibungen umbrechen in höchstens drei Zeilen und laufen nicht mehr unter das Bild; die vierte Zeile bleibt dem Telegram-Handle.
+
+**App**
+
+- **Live-Vorschau** auf der LEDs-Seite mit USB-Stecker bei angeschlossenem Kabel und leuchtender Lade-LED.
+- **Bild entfernen** und **Display leeren** wirken mit „Auf Badge anwenden“ am Badge.
+- **Massiv/Foto** als Umschalter für die Bildumrechnung; Massiv ist Standard und eignet sich für Logos.
+- **Aufgeräumte Seiten:** Größenzeile unter dem Bild, Badge-/Transport-Zeilen im Bluetooth-Betrieb und die Kanal-Zeile der Firmware entfallen.
+
+**Bekannt**
+
+- Das Badge startet weiterhin nur mit angeschlossenem Akku zuverlässig.
+- Ein zweites Badge, das OTA-Update von 1.6.4 und das Komplett-Image als Ganzes sind nicht geprüft.
+
+## 1.6.4 – 2026-12-11
+
+Firmware **1.6.4**, App **1.4.14+34** ([Release](https://github.com/Anigx/LED-Badge-ArdyMoon/releases/tag/v1.6.4)).
+
+- **WLAN-Start nach der Bluetooth-Initialisierung:** behebt die Unsichtbarkeit des Badges auf einer Platine.
+- **Passende Flash-Bibliotheken:** `dio_qspi` statt `qio_qspi`, damit das Dateisystem auf dem DIO-Flash wieder mountet.
+- **Bildumrechnung Massiv/Foto** in der App; Massiv ist Standard.
+- Releases enthalten seitdem nur Firmware und App, kein Quelltext- und kein Doku-Archiv.
+
+## 1.6.3 – 2026-12-09
+
+Firmware **1.6.3**, App **1.4.12+32** ([Release](https://github.com/Anigx/LED-Badge-ArdyMoon/releases/tag/v1.6.3)).
+
+- **MIT-Lizenz** für den eigenen Code, Drittkomponenten in `LICENSES.md`.
+- **DIO als Build-Default** für Bootloader und App.
+- Erster Release im öffentlichen Doku-Repo; der Quelltext bleibt privat.
+
+## 1.6.0 – 2026-12-08
+
+Firmware **1.6.0**, App **1.4.9+29** ([Release](https://github.com/Anigx/LED-Badge-ArdyMoon/releases/tag/v1.6.0)).
+
+**Firmware**
+
+- **Effektdichte** für sieben Funkel-Modi: ein Regler (5–100 %) bestimmt, wie viele LEDs gleichzeitig leuchten. Wirkt in Funkeln, Glitzern, Feuerwerk, Konfetti, Regen, Matrix und Meteorschauer; die übrigen Modi ignorieren den Wert. Bleibt nach Neustart erhalten, über BLE (`0x1A`), WebUI und `/values` erreichbar.
+- **Koppelmodus vergisst die alte Bindung:** MODE 6 s entwertet den bisherigen Besitzer, löscht alle Bluetooth-Bindungen und trennt Verbindungen, bevor das 60-s-Fenster öffnet. Damit lässt sich ein Badge auch mit veraltetem Telefon-Bond neu koppeln.
+- Das Komplett-Image trägt den **DIO**-Header. QIO hatte auf einem Board einen Dauerreset ausgelöst.
+
+**App**
+
+- **Badge-Foto mit echtem Display-Inhalt:** Statt der Zeichnung zeigt die LEDs-Seite ein Foto des Badges; Name, Beschreibung, Telegram-Handle und Bild erscheinen an der Display-Position.
+- **Bestätigungsdialoge mit Vollbild-Blur:** Entkoppeln und Neustart blurren den gesamten Hintergrund und dunkeln ihn zu etwa 50 % ab; der Dialog bleibt scharf, Abbrechen hat den Fokus.
+- **Tempo bis 200 ms** (vorher 50 ms), schlankere Regler für Helligkeit, Tempo und Dichte.
+- **Dichte nur in den passenden Modi:** Der Regler erscheint in 1.4.6–1.4.9 nur in den sieben Modi, die ihn auswerten.
+- Die App heißt jetzt **LED Badge**; Paket-ID und Daten bleiben, ein Update installiert sich darüber.
+- Ladelimit über BLE (0,5 / 1,0 / 1,5 / 2,0 A), Debug-Tab mit Live-Diagnose und Log-Konsole.
+
+**Bekannt**
+
+- Das Badge startet weiterhin nur mit angeschlossenem Akku zuverlässig.
+- Die Wirkung der Effektdichte in allen sieben Modi und die Persistenz nach Neustart sind nicht am Gerät abgenommen.
+
+## 1.5.8 – 2026-12-07
+
+Firmware **1.5.8**, App **1.4.1+21** ([Release](https://github.com/Anigx/LED-Badge-ArdyMoon/releases/tag/v1.5.8)).
+
+- **Bild-Upload über Bluetooth:** Jedes gängige Bild wird in der App auf 64 × 64 zugeschnitten, gedithert und als 574-Byte-BMP übertragen; Blöcke werden bei Ablehnung bis zu dreimal wiederholt.
+- **Bild-Umrechnung im Browser:** Die WebUI rechnet Bilder im Browser um; die Firmware bleibt bei BMP und lehnt andere Formate mit `415` ab.
+- **Bild-Renderer korrigiert:** Die gespiegelte Ausgabe im 1-Bit- und 8-Bit-Pfad ist behoben.
+- Seitdem zeigen App und WebUI das Bild direkt als Vorschau.
+
+## 1.5.6 – 2026-12-06
+
+Firmware **1.5.6**, App **1.3.6+17** ([Release](https://github.com/Anigx/LED-Badge-ArdyMoon/releases/tag/v1.5.6)).
+
+- **Eingangsstromgrenze nach Quelle:** USB-SDP, keine Quelle und OTG bleiben bei 500 mA; ein erkanntes Ladegerät bekommt Ladegrenze + 500 mA, höchstens 2,5 A.
+- **Ladelimit über BLE** (`0x17`): 0,5 / 1,0 / 1,5 / 2,0 A, direkt am BQ25895.
+- **Debug-Schalter** in der Firmware-Karte, dauerhaft nach Freischaltung sichtbar.
+
+## Frühere Versionen
+
+| Version | Wichtigste Änderung |
+|---|---|
+| 1.5.5 | Debug-Schalter-Freischaltung und Ladestrom über BLE |
+| 1.5.4 | Debug-Quellen (App-Ereignisse, Ladecontroller, System-Log) und persistenter Debug-Schalter |
+| 1.5.3 | Erweiterte Diagnose als gepackte Characteristic `0x34` |
+| 1.5.2 | Diagnose-Characteristic `0x33`, Farbwinkel-Korrektur, Debug-Tab |
+| 1.5.1 | BLE-Advertising: 100 ms im Koppelfenster, 500 ms sonst |
+| 1.5.0 | BLE als Hauptweg: GATT-Profil, Koppelfenster, ein Besitzer |
+| 1.4.x | Modularisierung von Firmware, WebUI und OTA-Server; Settings-Schema, Upload-Grenzen, OTA v2 mit SHA-256 |
+| 1.3.x | Erste Flutter-App mit HTTP-Adapter; Android- und Web-Build |
+
+## Stand
+
+Die öffentliche Version ist **1.7.0**. Die Firmware-Stände 1.6.1, 1.6.2 und 1.7.1–1.7.3 sind lokale, diagnostische Stände ohne öffentliches Release.

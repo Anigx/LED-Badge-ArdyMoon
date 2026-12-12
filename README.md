@@ -4,7 +4,7 @@
 
 Projekt und Gerät heißen **LED-Badge ArdyMoon**, die Android-App heißt **LED-Badge**.
 
-[**Release v1.7.0**](https://github.com/Anigx/LED-Badge-ArdyMoon/releases/latest) · [**Wiki**](https://github.com/Anigx/LED-Badge-ArdyMoon/wiki) · Firmware **1.7.0** · App **1.5.0+35**
+[**Release v1.7.0**](https://github.com/Anigx/LED-Badge-ArdyMoon/releases/latest) · [**Doku**](docs/README.md) · Firmware **1.7.0** · App **1.5.0+35**
 
 <p align="center">
   <img src="assets/badge.png" alt="LED-Badge ArdyMoon" width="760">
@@ -60,4 +60,4 @@ Dateien und Download: [Release v1.7.0](https://github.com/Anigx/LED-Badge-ArdyMo
 - Der OTA-Check-in sendet Geräte-ID, Version, SSID und öffentliche IP an `ota.ardyconnect.com`.
 - Der eigene Code steht seit 2026-12-09 unter der **MIT-Lizenz** ([LICENSE](LICENSE)); Fremdlizenzen und offene Punkte stehen in [LICENSES.md](LICENSES.md). Dieses Repository enthält Dokumentation und Release-Assets, **keinen Quelltext**; die Release-Assets enthalten nur Firmware und App (kein Quelltext, kein Doku-Archiv).
 
-**Mehr:** [Wiki](https://github.com/Anigx/LED-Badge-ArdyMoon/wiki) · [Hardware](https://github.com/Anigx/LED-Badge-ArdyMoon/wiki/Hardware) · [Fehlerbehebung](https://github.com/Anigx/LED-Badge-ArdyMoon/wiki/Fehlerbehebung)
+**Mehr:** [Doku](docs/README.md) · [Hardware](docs/Hardware.md) · [Fehlerbehebung](docs/Fehlerbehebung.md)
