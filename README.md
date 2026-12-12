@@ -4,7 +4,7 @@
 
 Projekt und Gerät heißen **LED-Badge ArdyMoon**, die Android-App heißt **LED-Badge**.
 
-[**Release v1.7.0**](https://github.com/Anigx/LED-Badge-ArdyMoon/releases/latest) · [**Doku**](docs/README.md) · Firmware **1.7.0** · App **1.5.0+35**
+[**Release v1.7.4**](https://github.com/Anigx/LED-Badge-ArdyMoon/releases/latest) · [**Doku**](docs/README.md) · Firmware **1.7.4** · App **1.5.0+35**
 
 <p align="center">
   <img src="assets/badge.png" alt="LED-Badge ArdyMoon" width="760">
@@ -27,13 +27,13 @@ Projekt und Gerät heißen **LED-Badge ArdyMoon**, die Android-App heißt **LED-
 
 ## Flashen
 
-1. [Release](https://github.com/Anigx/LED-Badge-ArdyMoon/releases/latest) herunterladen: `LED-Badge-ArdyMoon-1.7.0-full.bin`
+1. [Release](https://github.com/Anigx/LED-Badge-ArdyMoon/releases/latest) herunterladen: `LED-Badge-ArdyMoon-1.7.4-full.bin`
 2. **BOOT** halten, **RESET** drücken, **BOOT** loslassen.
 3. Flashen:
 
 ```bash
 pip install esptool
-python -m esptool --chip esp32s3 -p COM5 -b 460800 write_flash --flash_mode dio 0x0 LED-Badge-ArdyMoon-1.7.0-full.bin
+python -m esptool --chip esp32s3 -p COM5 -b 460800 write_flash --flash_mode dio 0x0 LED-Badge-ArdyMoon-1.7.4-full.bin
 ```
 
 4. **Akku anschließen**, dann das Badge einschalten. Ohne Akku startet es nicht zuverlässig.
@@ -44,14 +44,13 @@ Nur für **ESP32-S3 mit 8 MB Flash**. Einzeldateien (mit `--flash_mode dio`) und
 
 **DIO ist Pflicht.** Seit Firmware 1.6.3 tragen Bootloader **und** App den Flash-Modus DIO. Bis 1.6.2 trug nur der Bootloader DIO, das App-Image aber QIO; ein Board lief damit in einen Dauerreset. Deshalb immer `--flash_mode dio` angeben, auch bei Einzeldateien.
 
-## Neu in 1.7.0
+## Neu in 1.7.4
 
-- **Live-Vorschau:** Auf der LEDs-Seite siehst du das Badge so, wie es gerade leuchtet: LED-Ring, Status-LEDs, angestecktes USB-Kabel und die Lade-LED.
-- **Bild entfernen:** „Bild entfernen“ und „Display leeren“ wirken jetzt direkt am Badge.
-- **Langer Text:** Die Beschreibung läuft nicht mehr unter das Bild und darf bis zu drei Zeilen haben.
-- **Aufgeräumte App:** weniger Text, übersichtlichere Seiten.
+- **Werksanzeige:** Nach dem ersten oder einem kompletten Flash zeigt das E-Paper „LED Badge“ mit zwei Sternen und darunter „Thank you“ und „for buying.“.
+- **LED-Ausgabe:** Farbwechsel und LED-Bild hängen nicht mehr.
+- **Koppeln:** Wiederholte Koppelversuche im Koppelfenster starten das Badge nicht mehr neu.
 
-Dateien und Download: [Release v1.7.0](https://github.com/Anigx/LED-Badge-ArdyMoon/releases/latest).
+Dateien und Download: [Release v1.7.4](https://github.com/Anigx/LED-Badge-ArdyMoon/releases/latest).
 
 ## Hinweise
 

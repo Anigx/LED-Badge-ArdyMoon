@@ -2,7 +2,7 @@
 
 **ESP32-S3-LED-Namensschild mit 75 RGB-LEDs, 2,9″-E-Paper, WebUI und Android-App.**
 
-[**Release v1.7.0**](https://github.com/Anigx/LED-Badge-ArdyMoon/releases/latest) · Firmware **1.7.0** · App **1.5.0+35**
+[**Release v1.7.4**](https://github.com/Anigx/LED-Badge-ArdyMoon/releases/latest) · Firmware **1.7.4** · App **1.5.0+35**
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/Anigx/LED-Badge-ArdyMoon/main/assets/badge.png" alt="LED-Badge ArdyMoon" width="760">
@@ -22,13 +22,13 @@ Dieses Repository ist die **Verteilerseite**: README, Screenshots, Releases und 
 
 ## Schnellstart
 
-1. [Release v1.7.0](https://github.com/Anigx/LED-Badge-ArdyMoon/releases/latest) herunterladen: `LED-Badge-ArdyMoon-1.7.0-full.bin`.
+1. [Release v1.7.4](https://github.com/Anigx/LED-Badge-ArdyMoon/releases/latest) herunterladen: `LED-Badge-ArdyMoon-1.7.4-full.bin`.
 2. **BOOT** halten, **RESET** drücken, **BOOT** loslassen (Download-Modus).
 3. Flashen:
 
    ```bash
    pip install esptool
-   python -m esptool --chip esp32s3 -p COM5 -b 460800 write_flash --flash_mode dio 0x0 LED-Badge-ArdyMoon-1.7.0-full.bin
+   python -m esptool --chip esp32s3 -p COM5 -b 460800 write_flash --flash_mode dio 0x0 LED-Badge-ArdyMoon-1.7.4-full.bin
    ```
 
 4. **Akku anschließen**, dann einschalten. Ohne Akku startet das Badge nicht zuverlässig.
@@ -75,9 +75,9 @@ Vollständige Tabelle, Pinbelegung und bekannte Unsicherheiten: [Hardware](Hardw
 | [OTA-Server](OTA-Server.md) | Betrieb, HTTPS-Hinweis, Ablauf |
 | [Fehlerbehebung](Fehlerbehebung.md) | Badge nicht sichtbar, WLAN, Flash-Modus, APK-Signatur |
 | [Sicherheit und Grenzen](Sicherheit-und-Grenzen.md) | Offene WebUI/OTA, Debug-APK, Lizenzstand, OTA-Datenfluss |
-| [Changelog](Changelog.md) | Versionen 1.7.0, 1.6.4, 1.6.3, 1.6.0 und früher |
+| [Changelog](Changelog.md) | Versionen 1.7.4, 1.7.0, 1.6.4, 1.6.3, 1.6.0 und früher |
 | [Entwicklung](Entwicklung.md) | Quelltext privat, MIT, bauen, testen |
 
 ## Stand
 
-Firmware **1.7.0** und App **1.5.0+35** sind als [Release v1.7.0](https://github.com/Anigx/LED-Badge-ArdyMoon/releases/tag/v1.7.0) veröffentlicht. Bewusst offen und in [Sicherheit und Grenzen](Sicherheit-und-Grenzen.md) benannt: WebUI und OTA-Server ohne Anmeldung, debug-signierte APK, Drittanbieter-Lizenzen (T-122), OTA-Check-in an `ota.ardyconnect.com`. Der eigene Code steht unter MIT. Am zuletzt geprüften Badge war außerdem kein E-Paper-Panel verbaut ([Hardware](Hardware.md#e-paper-hinweis-zum-auslieferungsstand)).
+Firmware **1.7.4** und App **1.5.0+35** sind als [Release v1.7.4](https://github.com/Anigx/LED-Badge-ArdyMoon/releases/tag/v1.7.4) veröffentlicht. Bewusst offen und in [Sicherheit und Grenzen](Sicherheit-und-Grenzen.md) benannt: WebUI und OTA-Server ohne Anmeldung, debug-signierte APK, Drittanbieter-Lizenzen (T-122), OTA-Check-in an `ota.ardyconnect.com`. Der eigene Code steht unter MIT. Am zuletzt geprüften Badge war außerdem kein E-Paper-Panel verbaut ([Hardware](Hardware.md#e-paper-hinweis-zum-auslieferungsstand)).

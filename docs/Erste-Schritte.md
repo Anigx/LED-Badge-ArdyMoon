@@ -15,14 +15,14 @@ Das Badge startet nur mit Akku zuverlässig. Der 5-V-Boost der LEDs bricht sonst
 
 ## 2. Firmware flashen
 
-Lade aus dem [Release](https://github.com/Anigx/LED-Badge-ArdyMoon/releases/latest) die Datei `LED-Badge-ArdyMoon-1.7.0-full.bin` herunter. Sie enthält Bootloader, Partitionstabelle und App.
+Lade aus dem [Release](https://github.com/Anigx/LED-Badge-ArdyMoon/releases/latest) die Datei `LED-Badge-ArdyMoon-1.7.4-full.bin` herunter. Sie enthält Bootloader, Partitionstabelle und App.
 
 1. **BOOT** gedrückt halten, **RESET** drücken, **BOOT** loslassen. Das Badge ist jetzt im Download-Modus.
 2. Flashen (Port anpassen, unter Windows z. B. `COM5`, unter Linux `/dev/ttyACM0`):
 
    ```bash
    pip install esptool
-   python -m esptool --chip esp32s3 -p COM5 -b 460800 write_flash --flash_mode dio 0x0 LED-Badge-ArdyMoon-1.7.0-full.bin
+   python -m esptool --chip esp32s3 -p COM5 -b 460800 write_flash --flash_mode dio 0x0 LED-Badge-ArdyMoon-1.7.4-full.bin
    ```
 
 3. Nach `Hash of data verified` **RESET** drücken.

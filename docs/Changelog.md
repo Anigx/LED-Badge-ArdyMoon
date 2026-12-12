@@ -2,6 +2,24 @@
 
 Die öffentlichen Releases liegen unter [Releases](https://github.com/Anigx/LED-Badge-ArdyMoon/releases). Ältere Versionen vor 1.5.6 waren interne Entwicklungsstände ohne öffentliches Release.
 
+## 1.7.4 – 2026-12-12
+
+Firmware **1.7.4**, App **1.5.0+35** ([Release](https://github.com/Anigx/LED-Badge-ArdyMoon/releases/tag/v1.7.4)). Assets: `LED-Badge-ArdyMoon-1.7.4-full.bin`, `LED-Badge-1.5.0+35.apk`.
+
+**Firmware**
+
+- **Werksanzeige:** Nach dem ersten oder einem kompletten Flash zeigt das E-Paper „LED Badge“ rot mit je einem Stern links und rechts, darunter „Thank you“ und „for buying.“.
+- **LED-Ausgabe:** Farbwechsel und LED-Bild hängen nicht mehr; beide LED-Stränge werden in einem Durchlauf ausgegeben.
+- **Koppeln:** Wiederholte Pairing-Versuche im Koppelfenster führen nicht mehr zu einem Neustart.
+
+**App**
+
+- Unverändert 1.5.0+35 (Live-Vorschau, Massiv/Foto, Bild entfernen).
+
+**Bekannt**
+
+- Die Werksanzeige erscheint nur, wenn noch keine Anzeige gespeichert ist (Erstflash oder Komplettflash mit gelöschtem Speicher).
+
 ## 1.7.0 – 2026-12-11
 
 Firmware **1.7.0**, App **1.5.0+35** ([Release](https://github.com/Anigx/LED-Badge-ArdyMoon/releases/tag/v1.7.0)). Assets: `LED-Badge-ArdyMoon-1.7.0-full.bin`, `LED-Badge-1.5.0+35.apk`.
@@ -97,4 +115,4 @@ Firmware **1.5.6**, App **1.3.6+17** ([Release](https://github.com/Anigx/LED-Bad
 
 ## Stand
 
-Die öffentliche Version ist **1.7.0**. Die Firmware-Stände 1.6.1, 1.6.2 und 1.7.1–1.7.3 sind lokale, diagnostische Stände ohne öffentliches Release.
+Die öffentliche Version ist **1.7.4**. Die Firmware-Stände 1.6.1, 1.6.2 und 1.7.1–1.7.3 sind lokale, diagnostische Stände ohne öffentliches Release.

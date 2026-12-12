@@ -1,6 +1,6 @@
 # App
 
-Die Android-App **LED-Badge** (Version 1.5.0+35 im Release 1.7.0) steuert das Badge über Bluetooth. Sie ist in Flutter geschrieben, dunkel gehalten und zeigt nur echte Werte vom Badge – ohne Verbindung bleiben die Felder leer.
+Die Android-App **LED-Badge** (Version 1.5.0+35 im Release 1.7.4) steuert das Badge über Bluetooth. Sie ist in Flutter geschrieben, dunkel gehalten und zeigt nur echte Werte vom Badge – ohne Verbindung bleiben die Felder leer.
 
 | Live-Vorschau | Modi | Display | Gerät |
 |:---:|:---:|:---:|:---:|
