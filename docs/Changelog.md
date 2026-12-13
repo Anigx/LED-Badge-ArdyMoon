@@ -2,6 +2,24 @@
 
 Die öffentlichen Releases liegen unter [Releases](https://github.com/Anigx/LED-Badge-ArdyMoon/releases). Ältere Versionen vor 1.5.6 waren interne Entwicklungsstände ohne öffentliches Release.
 
+## 1.7.5 – 2026-12-13
+
+Firmware **1.7.5**, App **1.5.0+35** ([Release](https://github.com/Anigx/LED-Badge-ArdyMoon/releases/tag/v1.7.5)). Assets: `LED-Badge-ArdyMoon-1.7.5-full.bin`, `LED-Badge-1.5.0+35.apk`.
+
+**Firmware**
+
+- **Kaltstart ohne Akku:** Das Badge startet am USB zuverlässig. Die LEDs bleiben beim Einschalten kurz dunkel und fahren dann sanft auf eine niedrige Helligkeit.
+- **Werksseite:** Nach einem ersten oder kompletten Flash zeigt das Display links „Connecting with the app“ und rechts einen QR-Code zur Release-Seite.
+- **Bluetooth vor WLAN:** Der Access Point startet erst nach Bluetooth, damit das Badge für die App sichtbar bleibt.
+
+**App**
+
+- Unverändert 1.5.0+35 (Live-Vorschau, Massiv/Foto, QR-Code-Generator, Bild entfernen).
+
+**Bekannt**
+
+- Ohne gültige Akkumessung bleibt die Helligkeit niedrig; mit Akku gilt der eingestellte Wert.
+
 ## 1.7.4 – 2026-12-12
 
 Firmware **1.7.4**, App **1.5.0+35** ([Release](https://github.com/Anigx/LED-Badge-ArdyMoon/releases/tag/v1.7.4)). Assets: `LED-Badge-ArdyMoon-1.7.4-full.bin`, `LED-Badge-1.5.0+35.apk`.
@@ -115,4 +133,4 @@ Firmware **1.5.6**, App **1.3.6+17** ([Release](https://github.com/Anigx/LED-Bad
 
 ## Stand
 
-Die öffentliche Version ist **1.7.4**. Die Firmware-Stände 1.6.1, 1.6.2 und 1.7.1–1.7.3 sind lokale, diagnostische Stände ohne öffentliches Release.
+Die öffentliche Version ist **1.7.5**. Die Firmware-Stände 1.6.1, 1.6.2 und 1.7.1–1.7.3 sind lokale, diagnostische Stände ohne öffentliches Release.
