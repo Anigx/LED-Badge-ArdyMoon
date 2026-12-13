@@ -2,6 +2,21 @@
 
 Die öffentlichen Releases liegen unter [Releases](https://github.com/Anigx/LED-Badge-ArdyMoon/releases). Ältere Versionen vor 1.5.6 waren interne Entwicklungsstände ohne öffentliches Release.
 
+## 1.7.6 – 2026-12-13
+
+Firmware **1.7.6**, App **1.5.1+36** ([Release](https://github.com/Anigx/LED-Badge-ArdyMoon/releases/tag/v1.7.6)). Assets: `LED-Badge-ArdyMoon-1.7.6-full.bin`, `LED-Badge-1.5.1+36.apk`.
+
+**Firmware**
+
+- Unverändert gegenüber 1.7.5 (nur neue Versionsnummer).
+
+**App**
+
+- **QR-Code-Karte einklappbar:** Sie sitzt jetzt unten im Display-Reiter und klappt weich auf und zu.
+- **QR live in der Badge-Ansicht:** Sobald du in der QR-Karte etwas eingibst, siehst du den Code sofort oben in der Vorschau.
+- **Ein Knopf statt zwei:** „Auf Badge anwenden“ schickt den QR-Code mit, wenn die Karte offen und der Link gültig ist.
+- **Neu sortiert:** Badge-Ansicht, Inhalt, Bildoptionen, QR-Code. Bild, Massiv/Foto, Farben invertieren und Name in Rot stehen zusammen unter „Bildoptionen“.
+
 ## 1.7.5 – 2026-12-13
 
 Firmware **1.7.5**, App **1.5.0+35** ([Release](https://github.com/Anigx/LED-Badge-ArdyMoon/releases/tag/v1.7.5)). Assets: `LED-Badge-ArdyMoon-1.7.5-full.bin`, `LED-Badge-1.5.0+35.apk`.
@@ -133,4 +148,4 @@ Firmware **1.5.6**, App **1.3.6+17** ([Release](https://github.com/Anigx/LED-Bad
 
 ## Stand
 
-Die öffentliche Version ist **1.7.5**. Die Firmware-Stände 1.6.1, 1.6.2 und 1.7.1–1.7.3 sind lokale, diagnostische Stände ohne öffentliches Release.
+Die öffentliche Version ist **1.7.6**. Die Firmware-Stände 1.6.1, 1.6.2 und 1.7.1–1.7.3 sind lokale, diagnostische Stände ohne öffentliches Release.
