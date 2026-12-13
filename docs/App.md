@@ -1,6 +1,6 @@
 # App
 
-Die Android-App **LED-Badge** (Version 1.5.1+36 im Release 1.7.6) steuert das Badge über Bluetooth. Sie ist in Flutter geschrieben, dunkel gehalten und zeigt nur echte Werte vom Badge – ohne Verbindung bleiben die Felder leer.
+Die Android-App **LED-Badge** (Version 1.5.2+37 im Release 1.7.7) steuert das Badge über Bluetooth. Sie ist in Flutter geschrieben, dunkel gehalten und zeigt nur echte Werte vom Badge – ohne Verbindung bleiben die Felder leer.
 
 | Live-Vorschau | Modi | Display | Gerät |
 |:---:|:---:|:---:|:---:|
@@ -8,7 +8,7 @@ Die Android-App **LED-Badge** (Version 1.5.1+36 im Release 1.7.6) steuert das Ba
 
 ## Installieren
 
-1. `LED-Badge-1.5.1+36.apk` aus dem [Release](https://github.com/Anigx/LED-Badge-ArdyMoon/releases/latest) herunterladen.
+1. `LED-Badge-1.5.2+37.apk` aus dem [Release](https://github.com/Anigx/LED-Badge-ArdyMoon/releases/latest) herunterladen.
 2. Auf dem Telefon installieren (Android 7 oder neuer; „Unbekannte Quellen“ erlauben).
 3. Die APK ist **debug-signiert**, nicht Play-Store-fähig. Eine App mit anderem Signaturschlüssel musst du vorher deinstallieren – dabei gehen gespeicherte Kopplung und App-Daten verloren.
 

@@ -2,6 +2,20 @@
 
 Die öffentlichen Releases liegen unter [Releases](https://github.com/Anigx/LED-Badge-ArdyMoon/releases). Ältere Versionen vor 1.5.6 waren interne Entwicklungsstände ohne öffentliches Release.
 
+## 1.7.7 – 2026-12-13
+
+Firmware **1.7.7**, App **1.5.2+37** ([Release](https://github.com/Anigx/LED-Badge-ArdyMoon/releases/tag/v1.7.7)). Assets: `LED-Badge-ArdyMoon-1.7.7-full.bin`, `LED-Badge-1.5.2+37.apk`.
+
+**Firmware**
+
+- **Chip-Revision:** Die Debug-Ansicht zeigt jetzt die echte Revision (zum Beispiel v0.2) statt immer v0.0.
+
+**App**
+
+- **Regler live:** Helligkeit, Tempo, Dichte, Farbton und Sättigung wirken am Badge schon während du ziehst, nicht erst beim Loslassen.
+- **QR-Karte aufgeräumt:** Ohne Statuszeile und Erklärtexte, das Symbol ist weiß.
+- **Ruhigere Anzeige:** Der „Live“-Chip in Gerät und Debug entfällt. Sind die LEDs aus, werden auch USB-Kabel und E-Paper in der Vorschau abgedunkelt.
+
 ## 1.7.6 – 2026-12-13
 
 Firmware **1.7.6**, App **1.5.1+36** ([Release](https://github.com/Anigx/LED-Badge-ArdyMoon/releases/tag/v1.7.6)). Assets: `LED-Badge-ArdyMoon-1.7.6-full.bin`, `LED-Badge-1.5.1+36.apk`.
@@ -148,4 +162,4 @@ Firmware **1.5.6**, App **1.3.6+17** ([Release](https://github.com/Anigx/LED-Bad
 
 ## Stand
 
-Die öffentliche Version ist **1.7.6**. Die Firmware-Stände 1.6.1, 1.6.2 und 1.7.1–1.7.3 sind lokale, diagnostische Stände ohne öffentliches Release.
+Die öffentliche Version ist **1.7.7**. Die Firmware-Stände 1.6.1, 1.6.2 und 1.7.1–1.7.3 sind lokale, diagnostische Stände ohne öffentliches Release.

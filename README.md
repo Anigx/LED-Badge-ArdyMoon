@@ -4,7 +4,7 @@
 
 Projekt und Gerät heißen **LED-Badge ArdyMoon**, die Android-App heißt **LED-Badge**.
 
-[**Release v1.7.6**](https://github.com/Anigx/LED-Badge-ArdyMoon/releases/latest) · [**Doku**](docs/README.md) · Firmware **1.7.6** · App **1.5.1+36**
+[**Release v1.7.7**](https://github.com/Anigx/LED-Badge-ArdyMoon/releases/latest) · [**Doku**](docs/README.md) · Firmware **1.7.7** · App **1.5.2+37**
 
 <p align="center">
   <img src="assets/badge.png" alt="LED-Badge ArdyMoon" width="760">
@@ -27,13 +27,13 @@ Projekt und Gerät heißen **LED-Badge ArdyMoon**, die Android-App heißt **LED-
 
 ## Flashen
 
-1. [Release](https://github.com/Anigx/LED-Badge-ArdyMoon/releases/latest) herunterladen: `LED-Badge-ArdyMoon-1.7.6-full.bin`
+1. [Release](https://github.com/Anigx/LED-Badge-ArdyMoon/releases/latest) herunterladen: `LED-Badge-ArdyMoon-1.7.7-full.bin`
 2. **BOOT** halten, **RESET** drücken, **BOOT** loslassen.
 3. Flashen:
 
 ```bash
 pip install esptool
-python -m esptool --chip esp32s3 -p COM5 -b 460800 write_flash --flash_mode dio 0x0 LED-Badge-ArdyMoon-1.7.6-full.bin
+python -m esptool --chip esp32s3 -p COM5 -b 460800 write_flash --flash_mode dio 0x0 LED-Badge-ArdyMoon-1.7.7-full.bin
 ```
 
 4. **Akku anschließen**, dann das Badge einschalten. Ohne Akku startet es nicht zuverlässig.
@@ -44,17 +44,18 @@ Nur für **ESP32-S3 mit 8 MB Flash**. Einzeldateien (mit `--flash_mode dio`) und
 
 **DIO ist Pflicht.** Seit Firmware 1.6.3 tragen Bootloader **und** App den Flash-Modus DIO. Bis 1.6.2 trug nur der Bootloader DIO, das App-Image aber QIO; ein Board lief damit in einen Dauerreset. Deshalb immer `--flash_mode dio` angeben, auch bei Einzeldateien.
 
-## Neu in 1.7.6
+## Neu in 1.7.7
 
-- **QR-Code live:** Die QR-Karte sitzt jetzt unten im Display-Reiter und klappt weich auf und zu. Was du eingibst, erscheint sofort als QR-Code in der Badge-Ansicht.
-- **Ein Knopf statt zwei:** „Auf Badge anwenden“ schickt den QR-Code gleich mit, wenn die Karte offen und der Link gültig ist.
-- **Neu sortiert:** Badge-Ansicht, Inhalt, Bildoptionen, QR-Code.
+- **Regler live:** Helligkeit, Tempo, Dichte und Farben wirken am Badge schon während du ziehst.
+- **QR-Code:** Die Karte sitzt unten im Display-Reiter, klappt weich auf und zu und zeigt den Code live in der Badge-Ansicht. „Auf Badge anwenden“ schickt ihn mit.
+- **Ruhigere App:** Kein „Live“-Chip mehr, USB-Kabel und E-Paper dimmen mit, wenn die LEDs aus sind.
+- **Chip-Revision:** Die Debug-Ansicht zeigt die echte Revision statt v0.0.
 
 | QR live in der Badge-Ansicht | QR-Karte aufgeklappt | Neue Reihenfolge |
 |:---:|:---:|:---:|
 | <img src="assets/screenshots/03-display.png" width="190" alt="Display-Seite mit QR-Code live in der Badge-Ansicht"> | <img src="assets/screenshots/06-qr-karte.png" width="190" alt="Aufgeklappte QR-Karte mit Plattform-Chips und Link"> | <img src="assets/screenshots/07-display-unten.png" width="190" alt="Bildoptionen, eingeklappte QR-Karte und Auf Badge anwenden"> |
 
-Dateien und Download: [Release v1.7.6](https://github.com/Anigx/LED-Badge-ArdyMoon/releases/latest).
+Dateien und Download: [Release v1.7.7](https://github.com/Anigx/LED-Badge-ArdyMoon/releases/latest).
 
 ## Hinweise
 
