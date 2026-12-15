@@ -1,6 +1,6 @@
 # App
 
-Die Android-App **LED-Badge** (Version 1.6.0+38 im Release 1.8.0) steuert das Badge über Bluetooth. Sie ist in Flutter geschrieben, dunkel gehalten und zeigt nur echte Werte vom Badge – ohne Verbindung bleiben die Felder leer.
+Die Android-App **LED-Badge** (Version 1.6.1+39 im Release 1.8.1) steuert das Badge über Bluetooth. Sie ist in Flutter geschrieben, dunkel gehalten und zeigt nur echte Werte vom Badge – ohne Verbindung bleiben die Felder leer.
 
 | LEDs | LED-Modus | Display | Gerät |
 |:---:|:---:|:---:|:---:|
@@ -8,7 +8,7 @@ Die Android-App **LED-Badge** (Version 1.6.0+38 im Release 1.8.0) steuert das Ba
 
 ## Installieren
 
-1. `LED-Badge-1.6.0+38.apk` aus dem [Release](https://github.com/Anigx/LED-Badge-ArdyMoon/releases/latest) herunterladen.
+1. `LED-Badge-1.6.1+39.apk` aus dem [Release](https://github.com/Anigx/LED-Badge-ArdyMoon/releases/latest) herunterladen.
 2. Auf dem Telefon installieren (Android 7 oder neuer; „Unbekannte Quellen“ erlauben).
 3. Die APK ist **debug-signiert**, nicht Play-Store-fähig. Eine App mit anderem Signaturschlüssel musst du vorher deinstallieren – dabei gehen gespeicherte Kopplung und App-Daten verloren.
 
@@ -30,7 +30,7 @@ Es gibt genau **einen** Besitzer. Ein zweites Telefon braucht ein neues Koppelfe
 | **LEDs** | Badge-Bild (Render) mit **Live-Vorschau** der LEDs (USB-Stecker und Lade-LED), **Info-Knopf** („i“, oben rechts), Akku auf der Zeile „Beleuchtung“, **LED-Modus** (aufklappbar, 25 Modi mit Suche und Filter), Helligkeit, Tempo, Dichte (nur in den Funkel-Modi), LED-Schalter, Primär- und Akzentfarbe (Farbton und Sättigung) |
 | **Display** | E-Paper-Vorschau, Name, Beschreibung (drei Zeilen), Telegram-Handle, Bild-Upload, **Massiv/Foto**, **Bild entfernen**, **Display leeren**, Optionen (Farben invertieren, Name rot) |
 | **Gerät** | Akku (Prozent, Spannung, Strom, Laden), Ladelimit, Verbindung, **Access Point** (Name und Passwort ändern), Kennung, Firmware-Version mit **Update**, Debug-Schalter, Badge neu starten, Entkoppeln |
-| **Debug** | nur nach Freischaltung: Live-Diagnose und Log-Konsole |
+| **Debug** | nur nach Freischaltung: Live-Diagnose, Log-Konsole und „Animationen testen“ (Boot-Kreis, Update, Update-Fehler am Badge abspielen) |
 
 ### Info-Seite
 

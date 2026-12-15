@@ -1,6 +1,6 @@
 # Lizenzen
 
-Stand: 2026-12-15 (Release 1.8.0).
+Stand: 2026-12-15 (Release 1.8.1).
 
 ## Projekt
 

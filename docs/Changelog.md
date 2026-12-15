@@ -2,6 +2,31 @@
 
 Die öffentlichen Releases liegen unter [Releases](https://github.com/Anigx/LED-Badge-ArdyMoon/releases). Ältere Versionen vor 1.5.6 waren interne Entwicklungsstände ohne öffentliches Release.
 
+## 1.8.1 – 2026-12-15
+
+Firmware **1.8.1**, App **1.6.1+39** ([Release](https://github.com/Anigx/LED-Badge-ArdyMoon/releases/tag/v1.8.1)). Assets: `LED-Badge-ArdyMoon-1.8.1-full.bin`, `LED-Badge-1.6.1+39.apk`.
+
+**Firmware**
+
+- **Update-Anzeige:** Beim App-Update blinken alle LEDs zweimal grün, der Ring füllt sich einmal grün als Fortschritt, am Ende blinkt er zweimal grün (Fehler oder Abbruch: zweimal rot). Das Display zeigt „Firmware-Update – Bitte nicht ausschalten“ und danach wieder den normalen Inhalt. Beim Einschalten läuft ein grüner Kreis einmal um den Ring. Alle diese Animationen laufen mit fester Helligkeit 15 und nur bei eingeschalteten LEDs.
+- **Name über die ganze Breite:** Der Name auf dem Display darf die volle Breite von 296 Pixeln nutzen (vorher 276).
+- **Aufblitzen beim Einschalten behoben:** Beim Einschalten der LEDs leuchtete kurz die Helligkeit vom Start; außerdem gingen Daten an die LEDs, bevor deren Spannungsversorgung stabil war. Jetzt gilt die eingestellte Helligkeit, und die LEDs bekommen erst nach 100 ms Daten.
+- **Strombudget:** Die Firmware schätzt den LED-Strom aus dem Bild und deckelt ihn auf 1,5 A bei 5 V, damit die Spannung bei hellen Effekten und hoher Helligkeit nicht einbricht. Sehr helle Bilder werden dafür etwas gedämpft.
+- **Debug-Seite:** MODE und SAO zusammen 6 Sekunden halten zeigt vier Zeilen (Firmware, Laufzeit, Reset-Grund, Speicher, Bluetooth, Akku) für 60 Sekunden; das öffnet kein Koppelfenster.
+
+**App**
+
+- **Helligkeit 1 bis 100 %:** Der Regler beginnt bei 1 % (vorher 0 %, bei dem das Badge noch an war).
+- **Name:** Das Namensfeld nimmt nur an, was auf das Display passt, und die Vorschau kürzt wie das Display.
+- **Debug-Reiter:** Der Abschnitt „Animationen testen“ spielt Boot-Kreis, Update-Abfolge und Update-Fehler am Badge ab (Bluetooth-Characteristic `0x3A`).
+
+**Hinweise**
+
+- Die Update-Anzeige gehört zur Firmware, die das Update empfängt. Beim Update von 1.8.0 auf 1.8.1 ist sie noch nicht zu sehen.
+- Ab 1.8.0 geht das Update über die App; von 1.7.7 oder älter einmal per Kabel flashen.
+- Nicht geprüft: das Update 1.8.0 → 1.8.1 über die App (der Upload über den Rechner wurde geprüft), der E-Paper-Hinweis beim Update, ein echter Update-Abbruch, das 30-Minuten-Speicher-Gate und der Akkubetrieb mit dem Strombudget.
+- Bekannt: Es gibt zwei Platinen-Versionen mit unterschiedlich vielen LEDs; Strombudget und LED-Vorschau der App rechnen noch mit 51 Pixeln.
+
 ## 1.8.0 – 2026-12-15
 
 Firmware **1.8.0**, App **1.6.0+38** ([Release](https://github.com/Anigx/LED-Badge-ArdyMoon/releases/tag/v1.8.0)). Assets: `LED-Badge-ArdyMoon-1.8.0-full.bin`, `LED-Badge-1.6.0+38.apk`.
@@ -185,4 +210,4 @@ Firmware **1.5.6**, App **1.3.6+17** ([Release](https://github.com/Anigx/LED-Bad
 
 ## Stand
 
-Die öffentliche Version ist **1.8.0**. Die Firmware-Stände 1.6.1, 1.6.2 und 1.7.1–1.7.3 sind lokale, diagnostische Stände ohne öffentliches Release.
+Die öffentliche Version ist **1.8.1**. Die Firmware-Stände 1.6.1, 1.6.2 und 1.7.1–1.7.3 sind lokale, diagnostische Stände ohne öffentliches Release.

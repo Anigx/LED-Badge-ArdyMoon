@@ -9,6 +9,7 @@ Das Badge lässt sich ohne App und ohne Browser bedienen: fünf Tasten steuern M
 | **MODE** kurz (< 3 s) | nächster LED-Modus (0–24, danach wieder 0) |
 | **MODE** 3–6 s halten | keine Aktion |
 | **MODE** ≥ 6 s halten | Bluetooth-Koppelfenster für 60 s öffnen |
+| **MODE + SAO** ≥ 6 s halten | Debug-Seite auf dem Display (Firmware, Laufzeit, Speicher, Bluetooth, Akku); nach 60 s kehrt der normale Inhalt zurück. Öffnet kein Koppelfenster und schaltet die LEDs nicht um |
 | **COLOR** | Primärfarbe um 16 Schritte weiter; die Akzentfarbe folgt automatisch als Gegenfarbe |
 | **BRIGHT** | Helligkeit in Stufen erhöhen (modulo 255, Untergrenze 12) |
 | **SAO** kurz | Display aktualisieren (bei verbautem Panel) |

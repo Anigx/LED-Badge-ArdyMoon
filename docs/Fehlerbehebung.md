@@ -78,4 +78,4 @@ Die Kopplung ist bewusst einfach („Just Works“) und nicht gegen Angreifer in
 - **Bluetooth muss verbunden sein:** Version, Akku und Neustart-Bestätigung kommen über Bluetooth.
 - **Akku:** Ohne USB braucht das Update einen ausreichend geladenen Akku; sonst lehnt das Badge ab.
 - **Während des Updates** hat das Telefon kurz kein Internet; danach ist es wieder normal online.
-- **1.7.7 oder älter:** Diese Firmware kann noch nicht über die App aktualisiert werden. Einmal per Kabel auf 1.8.0 flashen.
+- **1.7.7 oder älter:** Diese Firmware kann noch nicht über die App aktualisiert werden. Einmal per Kabel auf 1.8.1 flashen.

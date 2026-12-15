@@ -19,6 +19,16 @@ Seit 1.8.0 aktualisiert die **App** die Firmware. Ein OTA-Server und eine Upload
 
 Währenddessen hat das Telefon kurz kein Internet. Das Update lässt sich in der App abbrechen; das Badge behält dann seine bisherige Firmware.
 
+## Anzeige am Badge
+
+Ab Firmware 1.8.1 zeigt das Badge ein laufendes Update selbst an:
+
+1. Alle LEDs blinken zweimal grün.
+2. Der Ring füllt sich einmal grün als Fortschritt; das Display zeigt „Firmware-Update – Bitte nicht ausschalten“.
+3. Am Ende blinken die LEDs zweimal grün, dann startet das Badge neu und das Display zeigt wieder den normalen Inhalt. Bei einem Fehler oder Abbruch blinken sie zweimal rot.
+
+Die Anzeige läuft in der Firmware, die das Update empfängt: Beim Update von 1.8.0 auf 1.8.1 ist sie noch nicht zu sehen, ab dem nächsten Update bei jedem. Sie gilt nur bei eingeschalteten LEDs und läuft mit fester Helligkeit. Beim Einschalten des Badges läuft ein grüner Kreis einmal um den Ring.
+
 ## Wenn es nicht klappt
 
 Typische Ursachen und Abhilfe stehen unter [Fehlerbehebung](Fehlerbehebung.md#update-aus-der-app).
