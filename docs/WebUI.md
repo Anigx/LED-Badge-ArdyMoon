@@ -1,20 +1,18 @@
 # WebUI
 
-Die Firmware liefert eine kleine WebUI direkt aus dem Badge. Sie braucht keinen Server und keine App – nur einen Browser im selben Netz.
+Die Firmware liefert eine kleine WebUI direkt aus dem Badge. Sie braucht keinen Server und keine App – nur einen Browser im Netz `LED-Badge`.
 
 | Modus | Adresse |
 |---|---|
-| Access Point | `http://192.168.4.1` |
-| Eigenes WLAN | `http://badge.local` oder die vom Router vergebene IP |
+| Access Point `LED-Badge` | `http://192.168.4.1` oder `http://badge.local` |
 
 ## Seiten
 
 | Pfad | Inhalt |
 |---|---|
 | `/` | **LEDs:** Modus, Helligkeit, Tempo, Dichte, Primär- und Akzentfarbe (Farbton und Sättigung), Musikempfindlichkeit, LEDs ein/aus |
-| `/network` | **Netzwerk:** WLAN-Zugang, AP-Name und AP-Passwort, Verbindungsstatus, Firmware-Version, OTA-Status, letzter Serverkontakt, Download-/Installationszustand |
+| `/network` | **Netzwerk:** AP-Name und AP-Passwort |
 | `/display` | **Display:** Name, Beschreibung, Telegram-Handle, Bild-Upload, Farboptionen |
-| `/update` | **Lokales OTA:** Firmware-Datei hochladen, danach startet das Badge neu |
 | `/test`, `/battery-test`, `/logs-test`, `/diagnose` | Diagnoseansichten für Akku, Logs und Laufzeitwerte |
 
 Die Seiten laden ihre Werte live per `fetch()` und schreiben Änderungen sofort zurück. Modus und Helligkeit vom Gerät sind sofort in der WebUI sichtbar und umgekehrt.
@@ -30,18 +28,18 @@ Auf der Display-Seite lässt sich ein beliebiges Bild auswählen. Der **Browser*
 
 Nach einem App-Neustart kennt die App das gespeicherte Bild nicht (es gibt keinen Rücklesekanal), das Badge behält es aber.
 
-## Lokales OTA
+## Firmware-Update
 
-`/update` ist die lokale Upload-Seite. Der Upload ist an eine kurze Sitzung mit Nonce und Request-ID gebunden und verlangt eine MD5-Prüfsumme; nach Erfolg startet das Badge in etwa zwei Sekunden neu. Für die reguläre Verteilung gibt es den [OTA-Server](OTA-Server.md).
+Eine Upload-Seite für Firmware gibt es seit 1.8.0 nicht mehr (die frühere Seite `/update` ist entfallen). Updates spielt die App ein ([Firmware-Update](Firmware-Update.md)).
 
-## Netzwerk wechseln
+## Access Point ändern
 
-Unter `/network` trägst du SSID und Passwort deines WLANs ein. Beim Speichern bleibt der Access Point offen, bis die Verbindung steht; schlägt sie fehl, bleibt das Badge über `LED-Badge` erreichbar. Beim Wechsel blockiert die WebUI nicht.
+Unter `/network` änderst du Name und Passwort des Netzes `LED-Badge`. Beim Speichern startet der Access Point mit den neuen Werten neu; danach verbindest du dich mit dem neuen Namen. Ein Heim-WLAN lässt sich nicht mehr eintragen.
 
 ## Grenzen
 
-- **Keine Anmeldung:** Jeder im selben Netz kann LEDs schalten, WLAN-Zugangsdaten auslesen, das Gerät neu starten und Firmware hochladen. Betreibe das Badge nur im vertrauenswürdigen Netz ([Sicherheit und Grenzen](Sicherheit-und-Grenzen.md)).
-- Die WLAN-Zugangsdaten liegen im Klartext im Flash und werden über `/network-values` im Klartext ausgeliefert.
+- **Keine Anmeldung:** Jeder im Netz `LED-Badge` kann LEDs schalten, den AP-Namen ändern, das Gerät neu starten und Firmware hochladen (`/ota/*`). Betreibe das Badge nur im vertrauenswürdigen Netz ([Sicherheit und Grenzen](Sicherheit-und-Grenzen.md)).
+- Das AP-Passwort liegt im Klartext im Flash und wird über `/network-values` im Klartext ausgeliefert.
 - Der Webserver läuft im Gerät; mehrere gleichzeitige Zugriffe sind möglich, aber nicht auf hohe Last ausgelegt.
 - Die Diagnoseansichten zeigen Werte des Geräts, keine Historie.
 - Ohne verbautes E-Paper-Panel bleiben Display-Änderungen unsichtbar, werden aber gespeichert.

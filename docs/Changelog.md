@@ -2,6 +2,29 @@
 
 Die öffentlichen Releases liegen unter [Releases](https://github.com/Anigx/LED-Badge-ArdyMoon/releases). Ältere Versionen vor 1.5.6 waren interne Entwicklungsstände ohne öffentliches Release.
 
+## 1.8.0 – 2026-12-15
+
+Firmware **1.8.0**, App **1.6.0+38** ([Release](https://github.com/Anigx/LED-Badge-ArdyMoon/releases/tag/v1.8.0)). Assets: `LED-Badge-ArdyMoon-1.8.0-full.bin`, `LED-Badge-1.6.0+38.apk`.
+
+**Firmware**
+
+- **Update aus der App:** Das Badge nimmt eine von der App gelieferte Firmware über das Badge-WLAN an und aktiviert sie nur, wenn die selbst berechnete SHA-256 stimmt ([Firmware-Update](Firmware-Update.md)).
+- **Kein Heim-WLAN mehr:** Der WLAN-Client, der OTA-Check-in, der OTA-Server und die Upload-Seite `/update` sind entfallen. Es gibt nur noch das eigene Netz `LED-Badge`.
+- **WebUI neu gestaltet:** Alle Seiten im Look der App; die Netzwerkseite ändert nur noch Name und Passwort des Access Points.
+- ElegantOTA ist nicht mehr im Image enthalten.
+
+**App**
+
+- **Info-Seite:** Das „i“ oben rechts zeigt Versionen, Links zu Support, Anleitung und Releases, Lizenzen und „Diagnose kopieren“.
+- **LEDs-Reiter aufgeräumt:** Akku auf der Zeile „Beleuchtung“, Farbkarten nur mit Reglern, LED-Modus als Aufklapper mit Suche und Filter (der Reiter „Modi“ entfällt). Regler ohne Wirkung im aktuellen Modus sind ausgeblendet.
+- **Netzwerk im Reiter „Gerät“:** Name und Passwort des Access Points; Firmware-Update als Zeile unter „Version“.
+
+**Hinweise**
+
+- Von 1.7.7 oder älter wird 1.8.0 einmal per Kabel geflasht; danach geht das Update über die App.
+- Nach dem Flashen muss das Badge unter Umständen einmal neu in der App gekoppelt werden (MODE 6 s). Das wurde am Gerät einmal beobachtet.
+- Nicht geprüft: das Update 1.7.7 → 1.8.0 über die App.
+
 ## 1.7.7 – 2026-12-13
 
 Firmware **1.7.7**, App **1.5.2+37** ([Release](https://github.com/Anigx/LED-Badge-ArdyMoon/releases/tag/v1.7.7)). Assets: `LED-Badge-ArdyMoon-1.7.7-full.bin`, `LED-Badge-1.5.2+37.apk`.
@@ -162,4 +185,4 @@ Firmware **1.5.6**, App **1.3.6+17** ([Release](https://github.com/Anigx/LED-Bad
 
 ## Stand
 
-Die öffentliche Version ist **1.7.7**. Die Firmware-Stände 1.6.1, 1.6.2 und 1.7.1–1.7.3 sind lokale, diagnostische Stände ohne öffentliches Release.
+Die öffentliche Version ist **1.8.0**. Die Firmware-Stände 1.6.1, 1.6.2 und 1.7.1–1.7.3 sind lokale, diagnostische Stände ohne öffentliches Release.

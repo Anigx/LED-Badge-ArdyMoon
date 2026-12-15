@@ -20,13 +20,13 @@ Das Badge meldet sich jetzt als serielles Gerät. Nach dem Flashen genügt ein *
 
 ## Komplett-Image (empfohlen)
 
-Lade `LED-Badge-ArdyMoon-1.7.7-full.bin` aus dem [Release](https://github.com/Anigx/LED-Badge-ArdyMoon/releases/latest) und schreibe es an Adresse `0x0`:
+Lade `LED-Badge-ArdyMoon-1.8.0-full.bin` aus dem [Release](https://github.com/Anigx/LED-Badge-ArdyMoon/releases/latest) und schreibe es an Adresse `0x0`:
 
 ```bash
-python -m esptool --chip esp32s3 -p COM5 -b 460800 write_flash --flash_mode dio 0x0 LED-Badge-ArdyMoon-1.7.7-full.bin
+python -m esptool --chip esp32s3 -p COM5 -b 460800 write_flash --flash_mode dio 0x0 LED-Badge-ArdyMoon-1.8.0-full.bin
 ```
 
-Das Image enthält Bootloader, Partitionstabelle, OTA-Boot-Auswahl und die App.
+Das Image enthält Bootloader, Partitionstabelle, Boot-Auswahl der zwei App-Partitionen und die App.
 
 ### Warum `--flash_mode dio`?
 
@@ -40,7 +40,7 @@ Alle vier Dateien aus dem Release herunterladen und in einem Befehl schreiben:
 |---|---|---|
 | `bootloader.bin` | Bootloader | `0x0` |
 | `partitions.bin` | Partitionstabelle (`default_8MB.csv`) | `0x8000` |
-| `boot_app0.bin` | OTA-Boot-Auswahl | `0xe000` |
+| `boot_app0.bin` | Boot-Auswahl der App-Partitionen | `0xe000` |
 | `firmware.bin` | App-Image | `0x10000` |
 
 ```bash
@@ -60,7 +60,7 @@ Im Release liegt `SHA256SUMS.txt`. Prüfe die Dateien vor dem Flashen:
 sha256sum -c SHA256SUMS.txt
 
 # Windows (PowerShell)
-Get-FileHash .\LED-Badge-ArdyMoon-1.7.7-full.bin -Algorithm SHA256
+Get-FileHash .\LED-Badge-ArdyMoon-1.8.0-full.bin -Algorithm SHA256
 ```
 
 Die Werte stehen in `SHA256SUMS.txt`.
@@ -68,8 +68,9 @@ Die Werte stehen in `SHA256SUMS.txt`.
 ## Nach dem Flashen prüfen
 
 1. **RESET** drücken.
-2. Das Badge öffnet das WLAN `LED-Badge` (ohne Passwort) oder verbindet sich mit dem gespeicherten Netz.
-3. `http://192.168.4.1` bzw. `http://badge.local` öffnen – die WebUI zeigt unter **Netzwerk** die Firmware-Version.
+2. Das Badge öffnet das WLAN `LED-Badge` (ohne Passwort).
+3. In der App unter **Info** (das „i“ im LEDs-Reiter) oder **Gerät** steht die Firmware-Version. Die WebUI erreichst du unter `http://192.168.4.1`.
+4. Die App muss nach dem Flashen unter Umständen neu gekoppelt werden (MODE 6 s).
 
 Wer die Übertragung gegenprüfen will, liest den Flash-Inhalt zurück:
 
@@ -99,6 +100,6 @@ python -m esptool --chip esp32s3 -p COM5 -b 115200 run
 # 115200 Baud, 8N1
 ```
 
-Der Boot-Log nennt unter anderem die Firmware-Version, den WLAN-Modus und den Ladecontroller-Status.
+Der Boot-Log nennt unter anderem den WLAN-Modus (Access Point) und den Ladecontroller-Status.
 
 Weitere Probleme: [Fehlerbehebung](Fehlerbehebung.md#flash-modus-und-com-port).

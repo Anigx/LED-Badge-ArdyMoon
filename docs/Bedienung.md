@@ -7,7 +7,7 @@ Das Badge lässt sich ohne App und ohne Browser bedienen: fünf Tasten steuern M
 | Taste | Aktion |
 |---|---|
 | **MODE** kurz (< 3 s) | nächster LED-Modus (0–24, danach wieder 0) |
-| **MODE** 3–6 s halten | beim Loslassen zwischen Access Point und eigenem WLAN umschalten |
+| **MODE** 3–6 s halten | keine Aktion |
 | **MODE** ≥ 6 s halten | Bluetooth-Koppelfenster für 60 s öffnen |
 | **COLOR** | Primärfarbe um 16 Schritte weiter; die Akzentfarbe folgt automatisch als Gegenfarbe |
 | **BRIGHT** | Helligkeit in Stufen erhöhen (modulo 255, Untergrenze 12) |
@@ -33,10 +33,8 @@ Es gibt genau **eine** Bindung (einen Besitzer). Ein neues Telefon braucht ein n
 | Aktion | Ergebnis |
 |---|---|
 | BOOT 3 s | WLAN aus; erneut 3 s: WLAN ein |
-| MODE 3–6 s | Wechsel zwischen Access Point und eigenem WLAN |
-| Fehlende oder falsche WLAN-Daten | Access Point bleibt als Fallback erreichbar |
 
-Im Access-Point-Modus heißt das Netz `LED-Badge` (ab Werk ohne Passwort), die WebUI liegt unter `http://192.168.4.1`. Im Client-Modus ist das Badge unter `http://badge.local` (mDNS) oder seiner IP erreichbar. Der Wechsel blockiert die Bedienung nicht.
+Das Badge öffnet nur sein eigenes Netz `LED-Badge` (ab Werk ohne Passwort), die WebUI liegt unter `http://192.168.4.1` oder `http://badge.local`. Mit einem Heim-WLAN verbindet es sich seit Firmware 1.8.0 nicht mehr. Name und Passwort des Netzes ändert die App im Reiter „Gerät“ oder die WebUI unter **Netzwerk**.
 
 ## Status-LEDs
 
@@ -44,9 +42,7 @@ Fünf LEDs auf GPIO 15 zeigen den Zustand:
 
 | Anzeige | Bedeutung |
 |---|---|
-| Blau | WLAN-Client verbunden |
 | Grün blinkend | Access-Point-Modus |
-| Blau blinkend | Client verbindet gerade |
 | Gedimmt weiß, atmend | WLAN deaktiviert |
 | Gelb/orange blinkend | Akku-Warnung (≤ 3,5 V) |
 | Rot blinkend | Akku kritisch (≤ 3,3 V) |
@@ -69,7 +65,7 @@ Zusätzlich bestätigen die Status-LEDs 1–3 (MODE, COLOR, BRIGHT) einen Tasten
 
 Im Deep Sleep wacht das Badge nach 15 Minuten per Timer auf. Bei weiterhin leerem Akku schläft es erneut ein. Taster und USB wecken es nicht; zum Wecken einschalten bzw. laden.
 
-Während eines laufenden OTA-Downloads oder Check-ins verschiebt sich der Deep Sleep, damit kein Update abgebrochen wird.
+Während eines laufenden Firmware-Updates verschiebt sich der Deep Sleep, damit das Update nicht abgebrochen wird.
 
 ## Gespeicherte Einstellungen
 

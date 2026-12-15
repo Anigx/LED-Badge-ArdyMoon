@@ -1,14 +1,14 @@
 # App
 
-Die Android-App **LED-Badge** (Version 1.5.2+37 im Release 1.7.7) steuert das Badge über Bluetooth. Sie ist in Flutter geschrieben, dunkel gehalten und zeigt nur echte Werte vom Badge – ohne Verbindung bleiben die Felder leer.
+Die Android-App **LED-Badge** (Version 1.6.0+38 im Release 1.8.0) steuert das Badge über Bluetooth. Sie ist in Flutter geschrieben, dunkel gehalten und zeigt nur echte Werte vom Badge – ohne Verbindung bleiben die Felder leer.
 
-| Live-Vorschau | Modi | Display | Gerät |
+| LEDs | LED-Modus | Display | Gerät |
 |:---:|:---:|:---:|:---:|
-| <img src="https://raw.githubusercontent.com/Anigx/LED-Badge-ArdyMoon/main/assets/screenshots/01-leds-dichte.png" width="170" alt="LEDs-Seite mit Live-Vorschau"> | <img src="https://raw.githubusercontent.com/Anigx/LED-Badge-ArdyMoon/main/assets/screenshots/02-modi.png" width="170" alt="Modi"> | <img src="https://raw.githubusercontent.com/Anigx/LED-Badge-ArdyMoon/main/assets/screenshots/03-display.png" width="170" alt="Display"> | <img src="https://raw.githubusercontent.com/Anigx/LED-Badge-ArdyMoon/main/assets/screenshots/04-geraet.png" width="170" alt="Gerät"> |
+| <img src="https://raw.githubusercontent.com/Anigx/LED-Badge-ArdyMoon/main/assets/screenshots/01-leds.png" width="170" alt="LEDs-Seite mit Live-Vorschau"> | <img src="https://raw.githubusercontent.com/Anigx/LED-Badge-ArdyMoon/main/assets/screenshots/02-modi.png" width="170" alt="LED-Modus aufgeklappt"> | <img src="https://raw.githubusercontent.com/Anigx/LED-Badge-ArdyMoon/main/assets/screenshots/03-display.png" width="170" alt="Display"> | <img src="https://raw.githubusercontent.com/Anigx/LED-Badge-ArdyMoon/main/assets/screenshots/04-geraet.png" width="170" alt="Gerät"> |
 
 ## Installieren
 
-1. `LED-Badge-1.5.2+37.apk` aus dem [Release](https://github.com/Anigx/LED-Badge-ArdyMoon/releases/latest) herunterladen.
+1. `LED-Badge-1.6.0+38.apk` aus dem [Release](https://github.com/Anigx/LED-Badge-ArdyMoon/releases/latest) herunterladen.
 2. Auf dem Telefon installieren (Android 7 oder neuer; „Unbekannte Quellen“ erlauben).
 3. Die APK ist **debug-signiert**, nicht Play-Store-fähig. Eine App mit anderem Signaturschlüssel musst du vorher deinstallieren – dabei gehen gespeicherte Kopplung und App-Daten verloren.
 
@@ -19,7 +19,7 @@ Die Android-App **LED-Badge** (Version 1.5.2+37 im Release 1.7.7) steuert das Ba
 3. Das Badge in der Kandidatenliste antippen (stärkstes Signal zuerst).
 4. Nach Erfolg speichert die App nur die Badge-ID und verbindet sich künftig automatisch.
 
-Scheitert die Kopplung, zeigt die App „Badge nicht im Koppelmodus? MODE 6 s halten“. Bei einem veralteten Android-Bond entfernt sie den Bond nach einem Fehler und versucht es genau einmal erneut.
+Nach einem Flashen der Firmware ist die Kopplung unter Umständen weg; dann koppelst du einmal neu. Scheitert die Kopplung, zeigt die App „Badge nicht im Koppelmodus? MODE 6 s halten“. Bei einem veralteten Android-Bond entfernt sie den Bond nach einem Fehler und versucht es genau einmal erneut.
 
 Es gibt genau **einen** Besitzer. Ein zweites Telefon braucht ein neues Koppelfenster; das Öffnen des Fensters vergisst die alte Bindung am Badge.
 
@@ -27,11 +27,18 @@ Es gibt genau **einen** Besitzer. Ein zweites Telefon braucht ein neues Koppelfe
 
 | Tab | Inhalt |
 |---|---|
-| **Steuerung** | Badge-Bild (Render) mit **Live-Vorschau** der LEDs (USB-Stecker und Lade-LED), LED-Schalter, Modus, Helligkeit, Tempo, Dichte, Primär- und Akzentfarbe (Farbton und Sättigung) |
-| **Modi** | alle 25 Modi mit Suche und Filter, Auswahl mit gleitender Markierung |
+| **LEDs** | Badge-Bild (Render) mit **Live-Vorschau** der LEDs (USB-Stecker und Lade-LED), **Info-Knopf** („i“, oben rechts), Akku auf der Zeile „Beleuchtung“, **LED-Modus** (aufklappbar, 25 Modi mit Suche und Filter), Helligkeit, Tempo, Dichte (nur in den Funkel-Modi), LED-Schalter, Primär- und Akzentfarbe (Farbton und Sättigung) |
 | **Display** | E-Paper-Vorschau, Name, Beschreibung (drei Zeilen), Telegram-Handle, Bild-Upload, **Massiv/Foto**, **Bild entfernen**, **Display leeren**, Optionen (Farben invertieren, Name rot) |
-| **Gerät** | Akku (Prozent, Spannung, Strom, Laden), Verbindung, Firmware-Version, Ladelimit, Debug-Schalter, Badge neu starten, Entkoppeln |
+| **Gerät** | Akku (Prozent, Spannung, Strom, Laden), Ladelimit, Verbindung, **Access Point** (Name und Passwort ändern), Kennung, Firmware-Version mit **Update**, Debug-Schalter, Badge neu starten, Entkoppeln |
 | **Debug** | nur nach Freischaltung: Live-Diagnose und Log-Konsole |
+
+### Info-Seite
+
+Das „i“ oben rechts im LEDs-Reiter öffnet eine eigene Seite: App- und Firmware-Version, Verbindung, die Endung der Badge-Adresse, Links zu Support-Anfragen (GitHub-Issues), Anleitung und Releases (jeweils zum Öffnen oder Kopieren), die Lizenzen (MIT und die Open-Source-Lizenzen der App) und **Diagnose kopieren**. Die Diagnose enthält nur Versionen, Verbindungsstatus und die Badge-Endung, keine Passwörter oder Namen.
+
+### Firmware-Update
+
+Im Reiter **Gerät** zeigt eine Zeile unter „Version“, wenn eine neuere Firmware im GitHub-Release liegt. Der Ablauf steht unter [Firmware-Update](Firmware-Update.md).
 
 ### Live-Vorschau
 
@@ -63,8 +70,8 @@ Zehn Taps auf **Gerät → Firmware → Version** schalten den Debug-Tab frei; d
 ## Grenzen
 
 - **Nur Android gebaut und geprüft.** Der iOS-Code ist vorhanden, aber ohne Mac/Xcode nie gebaut oder getestet.
-- Im Bluetooth-Betrieb zeigt die App **kein WLAN, keine IP und keinen Hotspot** – dafür die WebUI ([WebUI](WebUI.md)).
+- Die App steuert das Badge über Bluetooth. Für das Firmware-Update tritt sie kurz dem Badge-WLAN bei; ein Heim-WLAN trägt weder App noch Firmware mehr ein.
 - Kein Bild-Rücklesekanal: Die Vorschau kennt nur ein in dieser Sitzung gewähltes Bild.
 - Ohne verbautes E-Paper-Panel ist die Display-Vorschau nur eine Vorschau; sichtbare Ausgabe gibt es am Gerät nicht.
 - Die APK ist debug-signiert; Updates über eine anders signierte Version schlagen fehl.
-- Die App schreibt SSID, IP und MAC nie in Logs oder die Zwischenablage.
+- Die App schreibt SSID, IP und MAC nie in Logs oder die Zwischenablage; „Diagnose kopieren“ enthält nur die letzten zwei Adressbytes.

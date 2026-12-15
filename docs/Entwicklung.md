@@ -5,7 +5,7 @@ Dieses Repository ist die **öffentliche Verteilerseite** (Doku und Assets) und 
 ## Quelltext beziehen
 
 - **Kein Quelltext im Release:** Ein Release enthält nur Firmware und App (Komplett-Image, vier Einzelimages, APK, `SHA256SUMS.txt`). Ein Quelltext-Archiv gibt es nicht.
-- **Privates Repo:** Der vollständige Quelltext von Firmware, App, OTA-Server und Tests liegt im privaten Repo `Anigx/LED.Badge.ArdyMoon` und ist nicht öffentlich zugänglich.
+- **Privates Repo:** Der vollständige Quelltext von Firmware, App und Tests liegt im privaten Repo `Anigx/LED.Badge.ArdyMoon` und ist nicht öffentlich zugänglich.
 - **Lizenz:** Der eigene Code steht unter **MIT**. Die Lizenztexte der Fremdbibliotheken sammelt [`LICENSES.md`](https://github.com/Anigx/LED-Badge-ArdyMoon/blob/main/LICENSES.md) im öffentlichen Repo; im privaten Repo ergänzt `THIRD_PARTY_NOTICES.md` die geprüften Fassungen. Offene Punkte stehen unter [Sicherheit und Grenzen](Sicherheit-und-Grenzen.md#lizenzstand).
 - **Einzeldateien:** `firmware.bin`, `bootloader.bin`, `partitions.bin`, `boot_app0.bin` für getrenntes Flashen ([Flashen](Flashen.md)).
 
@@ -21,10 +21,6 @@ pio device monitor -b 115200
 
 Ergebnis: `.pio/build/esp32s3/firmware.bin`. Nur die Umgebung `esp32s3` mit 8 MB Flash wird unterstützt (`default_8MB.csv`).
 
-### WLAN-Zugangsdaten
-
-Die Firmware baut ohne vorkonfiguriertes WLAN und startet dann im Access Point. Wer Zugangsdaten fest einkompilieren will, legt `include/secrets.h` nach dem Beispiel `include/secrets.h.example` an. Diese Datei gehört **nicht** ins Repository; ohne sie bleiben die Felder leer.
-
 ### Flash-Modus
 
 Das Release setzt auf **DIO**. Beim Bauen eigener Images immer `--flash_mode dio` verwenden und ein Komplett-Image mit `merge_bin --flash_mode dio --flash_freq 80m --flash_size 8MB` erzeugen. Der Grund steht unter [Flashen](Flashen.md#warum---flash_mode-dio).
@@ -33,10 +29,10 @@ Das Release setzt auf **DIO**. Beim Bauen eigener Images immer `--flash_mode dio
 
 ```bash
 pio test -e native        # Host-Tests der Firmware-Logik inkl. LED-Simulator
-pytest -q tests           # OTA-Server-Logik
+pytest -q tests           # Vertragstests der Firmware-Quellen
 ```
 
-Die Host-Tests laufen ohne Hardware. Sie decken unter anderem Einstellungen und Persistenz, Display-Aufbau, Bilddekodierung, Ladecontroller-Formeln, WLAN-Entscheidungen, OTA-Entscheidungen, LED-Ausgabe und den LED-Simulator ab. Für die pytest-Suite wird ein gebautes Firmware-Artefakt erwartet; ohne Artefakt wird ein Test übersprungen.
+Die Host-Tests laufen ohne Hardware. Sie decken unter anderem Einstellungen und Persistenz, Display-Aufbau, Bilddekodierung, Ladecontroller-Formeln, WLAN-Entscheidungen, Update-Prüfungen, LED-Ausgabe und den LED-Simulator ab. Für die pytest-Suite wird ein gebautes Firmware-Artefakt erwartet; ohne Artefakt wird ein Test übersprungen.
 
 ## LED-Simulator
 
@@ -72,21 +68,20 @@ Die App-Version steht in `app/pubspec.yaml` und wird für Android und iOS übern
 
 | Pfad | Inhalt |
 |---|---|
-| `src/` | Firmware: Einstieg, WebUI, Display, Netzwerk, OTA-Client, Ladecontroller |
+| `src/` | Firmware: Einstieg, WebUI, Display, Netzwerk (Access Point), Firmware-Update, Ladecontroller |
 | `lib/badge_core/` | Arduino-freie Entscheidungslogik, host-getestet |
 | `lib/web_assets/` | HTML/JS-Seiten der WebUI, je Seite eine Übersetzungseinheit |
 | `test/` | native Unity-Tests |
-| `tests/` | pytest-Tests des OTA-Servers |
-| `src/ota_server.py`, `src/ota_backend/` | Flask-OTA-Server |
+| `tests/` | pytest-Vertragstests |
 | `app/` | Flutter-App für Android/iOS |
 | `tools/led_sim/` | Host-Simulator und Golden-Prüfung |
-| `platformio.ini`, `requirements.txt` | Build- und Python-Abhängigkeiten |
+| `platformio.ini` | Build-Konfiguration |
 
 ## Versionen
 
 - **Firmware:** eine zentrale Versionskonstante; sie steht im Boot-Log und in der WebUI.
 - **App:** `versionName`/`versionCode` aus `app/pubspec.yaml`.
-- **Release:** Tag = Firmwareversion (z. B. `v1.7.7`), App-Version im Dateinamen der APK (`LED-Badge-1.5.2+37.apk`).
+- **Release:** Tag = Firmwareversion (z. B. `v1.8.0`), App-Version im Dateinamen der APK (`LED-Badge-1.6.0+38.apk`).
 
 ## Mitwirken
 

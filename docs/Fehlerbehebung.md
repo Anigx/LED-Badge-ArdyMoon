@@ -7,11 +7,11 @@ Die häufigsten Fälle, ihre Ursache und der nächste Schritt. Wenn nichts hilft
 | Badge bleibt dunkel oder startet neu | kein/leerer Akku, QIO-Header, USB zu schwach | [Starten und Strom](#starten-und-strom) |
 | Flashen bricht ab, kein COM-Port | kein Download-Modus, Treiber, falscher Port | [Flash-Modus und COM-Port](#flash-modus-und-com-port) |
 | App findet das Badge nicht | kein Koppelfenster, veralteter Bond, Bluetooth aus | [Badge wird in der App nicht gefunden](#badge-wird-in-der-app-nicht-gefunden) |
-| WebUI nicht erreichbar | falsches Netz, AP nicht aktiv, mDNS | [WebUI nicht erreichbar](#webui-nicht-erreichbar) |
+| WebUI nicht erreichbar | nicht im Netz `LED-Badge`, WLAN aus, mDNS | [WebUI nicht erreichbar](#webui-nicht-erreichbar) |
 | APK lässt sich nicht installieren | andere Signatur, altes Android | [APK-Installation](#apk-installation) |
 | Display bleibt leer | kein Panel verbaut, Voll-Refresh dauert | [Display bleibt leer](#display-bleibt-leer) |
 | Akku lädt nicht (0 mA) | Akku voll, unbekannte Quelle, USB | [Akku lädt nicht](#akku-lädt-nicht) |
-| Kein OTA-Update | kein WLAN, Uhr, Server, Image-ID | [OTA findet kein Update](#ota-findet-kein-update) |
+| Update aus der App scheitert | Android unter 10, kein Internet, Badge-WLAN, Akku | [Update aus der App](#update-aus-der-app) |
 
 ## Starten und Strom
 
@@ -35,20 +35,20 @@ Die häufigsten Fälle, ihre Ursache und der nächste Schritt. Wenn nichts hilft
 1. **Koppelfenster öffnen:** MODE **6 Sekunden** halten, bis die Status-LED **cyan** blinkt. Es bleibt 60 Sekunden offen.
 2. **Bluetooth und Berechtigungen:** Bluetooth am Telefon einschalten; der App die Berechtigungen für Bluetooth (Android 12+) bzw. Standort (älter) erteilen.
 3. **Nur ein Besitzer:** Ist das Badge bereits mit einem anderen Telefon gekoppelt, öffnet MODE 6 s ein neues Fenster und vergisst die alte Bindung.
-4. **Veralteter Android-Bond:** Das Badge in den Bluetooth-Einstellungen des Telefons entfernen, dann erneut koppeln. In der App hilft „Neu koppeln“ bzw. ein Entkoppeln.
-5. **Abstand:** Nah am Badge koppeln (unter einem Meter); Metall und viele WLANs stören.
-6. **Zweites Telefon:** Jedes Telefon braucht ein eigenes Koppelfenster; gleichzeitige Kopplungen gehen nicht.
+4. **Nach dem Flashen:** Die Kopplung kann nach einem Flash weg sein; dann einfach neu koppeln.
+5. **Veralteter Android-Bond:** Das Badge in den Bluetooth-Einstellungen des Telefons entfernen, dann erneut koppeln. In der App hilft „Neu koppeln“ bzw. ein Entkoppeln.
+6. **Abstand:** Nah am Badge koppeln (unter einem Meter); Metall und viele WLANs stören.
+7. **Zweites Telefon:** Jedes Telefon braucht ein eigenes Koppelfenster; gleichzeitige Kopplungen gehen nicht.
 
 Die Kopplung ist bewusst einfach („Just Works“) und nicht gegen Angreifer in Funkreichweite gehärtet. Nur eigene Geräte koppeln.
 
 ## WebUI nicht erreichbar
 
-- **Access Point:** Ist das Badge im AP-Modus, heißt das Netz `LED-Badge` (ab Werk ohne Passwort). Danach `http://192.168.4.1` öffnen.
-- **Eigenes WLAN:** Badge und Browser müssen im selben Netz sein. Adresse `http://badge.local` (mDNS) oder die IP aus dem Router.
-- **mDNS:** Manche Netze blockieren mDNS; dann die IP direkt verwenden.
-- **WLAN aus:** BOOT 3 s schaltet WLAN ein (bzw. aus). Die Status-LED zeigt den Zustand: blau = Client verbunden, grün blinkend = AP, gedimmt weiß = WLAN aus.
-- **Falsche Zugangsdaten:** Das Badge fällt auf den AP zurück. Im AP-Modus die Daten erneut eintragen; ein Werksreset ist nicht nötig.
-- **5-GHz-only-Netz:** Der ESP32-S3 funkt nur auf 2,4 GHz.
+- **Mit dem Badge-Netz verbinden:** Das Badge öffnet nur sein eigenes Netz `LED-Badge` (ab Werk ohne Passwort). Telefon oder Rechner dort einwählen, dann `http://192.168.4.1` öffnen. Ein Heim-WLAN gibt es seit 1.8.0 nicht mehr.
+- **WLAN aus:** BOOT 3 s schaltet WLAN ein (bzw. aus). Die Status-LED zeigt den Zustand: grün blinkend = AP, gedimmt weiß = WLAN aus.
+- **Netz heißt anders:** Name und Passwort lassen sich ändern; der aktuelle Name steht in der App im Reiter „Gerät“ unter „Access Point“.
+- **Nur 2,4 GHz:** Der ESP32-S3 funkt nur auf 2,4 GHz.
+- **Internet fehlt im Badge-Netz:** Das ist normal; das Badge hat keinen Internetzugang.
 
 ## APK-Installation
 
@@ -70,12 +70,12 @@ Die Kopplung ist bewusst einfach („Just Works“) und nicht gegen Angreifer in
 - **Ladelimit:** In der App prüfen, ob ein niedriges Limit gesetzt ist.
 - **Tiefentladung:** Ein sehr leerer Akku lädt langsam mit Vorladestrom; einige Minuten warten.
 
-## OTA findet kein Update
+## Update aus der App
 
-- **WLAN:** Das Badge braucht eine aktive Client-Verbindung; im AP-Modus findet kein Check-in statt.
-- **Uhr:** Für die TLS-Prüfung muss die Uhr plausibel sein. Direkt nach dem Start kann der erste Check-in abgelehnt werden; der nächste Versuch folgt automatisch.
-- **Server:** Läuft der OTA-Server, ist er erreichbar, und liegt ein TLS-Endpunkt mit gültigem Zertifikat davor?
-- **Zuweisung:** In der Verwaltung muss dem Gerät eine Firmware zugewiesen sein (oder ein erzwungenes Update aktiv).
-- **Image-ID:** Der Server bietet nur Dateien an, deren Image-ID zum Build passt. Eine Datei aus einem anderen Build wird nicht installiert.
-- **Status:** Die WebUI unter **Netzwerk** zeigt getrennt WLAN, letzten Serverkontakt und Download-/Installationsfehler. „Server erreichbar“ erscheint nur bei frischem Kontakt (unter 120 s).
-- **60 Sekunden:** Der Check-in läuft im Minutentakt; ein manueller Anstoß kann eingereiht werden (`202`), aber nicht sofort installieren.
+- **Android 10 oder neuer:** Der WLAN-Beitritt der App braucht Android 10+. Auf älteren Telefonen zeigt die App das an; dann per Kabel flashen ([Flashen](Flashen.md)).
+- **Internet beim Start:** Die App lädt die Firmware aus dem GitHub-Release. Ohne Internet meldet sie „Kein Internet“; später erneut versuchen. Bei zu vielen Anfragen sperrt GitHub kurz („GitHub-Limit“).
+- **Android-Abfrage:** Beim Beitritt zum Badge-WLAN fragt Android einmal „Verbinden?“. Ohne Bestätigung bricht das Update ab.
+- **Bluetooth muss verbunden sein:** Version, Akku und Neustart-Bestätigung kommen über Bluetooth.
+- **Akku:** Ohne USB braucht das Update einen ausreichend geladenen Akku; sonst lehnt das Badge ab.
+- **Während des Updates** hat das Telefon kurz kein Internet; danach ist es wieder normal online.
+- **1.7.7 oder älter:** Diese Firmware kann noch nicht über die App aktualisiert werden. Einmal per Kabel auf 1.8.0 flashen.

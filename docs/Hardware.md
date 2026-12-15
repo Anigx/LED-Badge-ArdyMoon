@@ -8,7 +8,7 @@ Der Aufbau ist ein ESP32-S3 mit 75 RGB-LEDs, fünf Status-LEDs, einem E-Paper-An
 |---|---|---|
 | ESP32-S3, 8 MB Flash | PlatformIO-Board `esp32-s3-devkitc-1` | nur diese Variante wird unterstützt |
 | 75 WS2812B (GRB) | GPIO 16 | Hauptstreifen, FastLED |
-| 5 Status-LEDs | GPIO 15 | Rückmeldung für Tasten, WLAN, Akku, OTA |
+| 5 Status-LEDs | GPIO 15 | Rückmeldung für Tasten, WLAN, Akku, Update |
 | E-Paper 2,9″, 296 × 128, drei Farben | SPI: SDA 11, SCL 12, BUSY 13, RES 8, DC 9, CS 10 | GxEPD2, WeAct-Panel |
 | BQ25895 Ladecontroller | I2C `0x6A`: SDA 45, SCL 46, INT 3 | Akkumessung, Laden, VBUS |
 | Mikrofon MAX4466 | GPIO 34 | für den musikreaktiven Modus |
