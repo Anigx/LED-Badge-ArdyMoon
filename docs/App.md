@@ -1,6 +1,6 @@
 # App
 
-Die Android-App **LED-Badge** (Version 1.6.1+39 im Release 1.8.1) steuert das Badge über Bluetooth. Sie ist in Flutter geschrieben, dunkel gehalten und zeigt nur echte Werte vom Badge – ohne Verbindung bleiben die Felder leer.
+Die Android-App **LED-Badge** (Version 1.6.2+40 im Release 1.8.2) steuert das Badge über Bluetooth. Sie ist in Flutter geschrieben, dunkel gehalten und zeigt nur echte Werte vom Badge – ohne Verbindung bleiben die Felder leer.
 
 | LEDs | LED-Modus | Display | Gerät |
 |:---:|:---:|:---:|:---:|
@@ -8,7 +8,7 @@ Die Android-App **LED-Badge** (Version 1.6.1+39 im Release 1.8.1) steuert das Ba
 
 ## Installieren
 
-1. `LED-Badge-1.6.1+39.apk` aus dem [Release](https://github.com/Anigx/LED-Badge-ArdyMoon/releases/latest) herunterladen.
+1. `LED-Badge-1.6.2+40.apk` aus dem [Release](https://github.com/Anigx/LED-Badge-ArdyMoon/releases/latest) herunterladen.
 2. Auf dem Telefon installieren (Android 7 oder neuer; „Unbekannte Quellen“ erlauben).
 3. Die APK ist **debug-signiert**, nicht Play-Store-fähig. Eine App mit anderem Signaturschlüssel musst du vorher deinstallieren – dabei gehen gespeicherte Kopplung und App-Daten verloren.
 
@@ -30,11 +30,13 @@ Es gibt genau **einen** Besitzer. Ein zweites Telefon braucht ein neues Koppelfe
 | **LEDs** | Badge-Bild (Render) mit **Live-Vorschau** der LEDs (USB-Stecker und Lade-LED), **Info-Knopf** („i“, oben rechts), Akku auf der Zeile „Beleuchtung“, **LED-Modus** (aufklappbar, 25 Modi mit Suche und Filter), Helligkeit, Tempo, Dichte (nur in den Funkel-Modi), LED-Schalter, Primär- und Akzentfarbe (Farbton und Sättigung) |
 | **Display** | E-Paper-Vorschau, Name, Beschreibung (drei Zeilen), Telegram-Handle, Bild-Upload, **Massiv/Foto**, **Bild entfernen**, **Display leeren**, Optionen (Farben invertieren, Name rot) |
 | **Gerät** | Akku (Prozent, Spannung, Strom, Laden), Ladelimit, Verbindung, **Access Point** (Name und Passwort ändern), Kennung, Firmware-Version mit **Update**, Debug-Schalter, Badge neu starten, Entkoppeln |
-| **Debug** | nur nach Freischaltung: Live-Diagnose, Log-Konsole und „Animationen testen“ (Boot-Kreis, Update, Update-Fehler am Badge abspielen) |
+| **Debug** | nur nach Freischaltung: Live-Diagnose (Prozentwerte für CPU/RAM/DMA/SPIFFS), Log-Konsole, „Animationen testen“ (Boot-Kreis, Update, Update-Fehler am Badge abspielen), „E-Paper testen“ und „System“ (Neustart, alle Einstellungen zurücksetzen, jeweils mit Rückfrage), „Einstellungen“ mit LED-Anzahl und Werkzeuge (Log leeren, Diagnose neu laden, Bericht ohne SSID/IP/MAC kopieren) |
 
 ### Info-Seite
 
-Das „i“ oben rechts im LEDs-Reiter öffnet eine eigene Seite: App- und Firmware-Version, Verbindung, die Endung der Badge-Adresse, Links zu Support-Anfragen (GitHub-Issues), Anleitung und Releases (jeweils zum Öffnen oder Kopieren), die Lizenzen (MIT und die Open-Source-Lizenzen der App) und **Diagnose kopieren**. Die Diagnose enthält nur Versionen, Verbindungsstatus und die Badge-Endung, keine Passwörter oder Namen.
+Das „i“ oben rechts im LEDs-Reiter öffnet eine eigene Seite: **App-Version** (bei verfügbarem Update klappt darunter „Update X verfügbar“ auf; ein Tipp öffnet die APK im Browser), Links zu Support-Anfragen (GitHub-Issues), Anleitung und Releases (jeweils zum Öffnen oder Kopieren) und die Lizenzen (MIT und die Open-Source-Lizenzen der App). Firmware, Verbindung und Badge-Endung stehen dort nicht mehr.
+
+Die App prüft beim Start, beim Öffnen der Info-Seite und bei Rückkehr in den Vordergrund GitHub Releases auf eine neuere App-Version (Dateiname `LED-Badge-<Version>.apk`). Ist eine neuere Version verfügbar, trägt das Info-Symbol im LEDs-Reiter oben rechts eine kleine rote 1. Ohne Internet oder bei GitHub-Fehlern bleibt die Seite ruhig.
 
 ### Firmware-Update
 
@@ -74,4 +76,4 @@ Zehn Taps auf **Gerät → Firmware → Version** schalten den Debug-Tab frei; d
 - Kein Bild-Rücklesekanal: Die Vorschau kennt nur ein in dieser Sitzung gewähltes Bild.
 - Ohne verbautes E-Paper-Panel ist die Display-Vorschau nur eine Vorschau; sichtbare Ausgabe gibt es am Gerät nicht.
 - Die APK ist debug-signiert; Updates über eine anders signierte Version schlagen fehl.
-- Die App schreibt SSID, IP und MAC nie in Logs oder die Zwischenablage; „Diagnose kopieren“ enthält nur die letzten zwei Adressbytes.
+- Die App schreibt SSID, IP und MAC nie in Logs oder die Zwischenablage; der Diagnosebericht im Debug-Tab enthält sie nicht, und die Info-Seite hat kein „Diagnose kopieren“ mehr.

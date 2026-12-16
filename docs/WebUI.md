@@ -10,7 +10,7 @@ Die Firmware liefert eine kleine WebUI direkt aus dem Badge. Sie braucht keinen 
 
 | Pfad | Inhalt |
 |---|---|
-| `/` | **LEDs:** Modus, Helligkeit, Tempo, Dichte, Primär- und Akzentfarbe (Farbton und Sättigung), Musikempfindlichkeit, LEDs ein/aus |
+| `/` | **LEDs:** Modus, Helligkeit, Tempo, Dichte, Primär- und Akzentfarbe (Farbton und Sättigung), Musikempfindlichkeit, LEDs ein/aus, LED-Anzahl (1–75) |
 | `/network` | **Netzwerk:** AP-Name und AP-Passwort |
 | `/display` | **Display:** Name, Beschreibung, Telegram-Handle, Bild-Upload, Farboptionen |
 | `/test`, `/battery-test`, `/logs-test`, `/diagnose` | Diagnoseansichten für Akku, Logs und Laufzeitwerte |

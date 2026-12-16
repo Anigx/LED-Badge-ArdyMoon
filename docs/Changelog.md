@@ -2,6 +2,30 @@
 
 Die öffentlichen Releases liegen unter [Releases](https://github.com/Anigx/LED-Badge-ArdyMoon/releases). Ältere Versionen vor 1.5.6 waren interne Entwicklungsstände ohne öffentliches Release.
 
+## 1.8.2 – 2026-12-16
+
+Firmware **1.8.2**, App **1.6.2+40** ([Release](https://github.com/Anigx/LED-Badge-ArdyMoon/releases/tag/v1.8.2)). Assets: `LED-Badge-ArdyMoon-1.8.2-full.bin`, `LED-Badge-1.6.2+40.apk`.
+
+**Firmware**
+
+- **LED-Anzahl je Platine:** Neue Einstellung `mainLedCount` (1–75, Standard 51; BLE `0x1B`, `/values` `ledCount`, WebUI-Feld, lesend im Web-Flasher) für Platinen mit 51 oder 70–75 LEDs. Strombudget, Effekte, Boot-/Update-Kreis und App-Vorschau rechnen mit der echten Anzahl; `0x37` ist dynamisch (116 Byte bei 51, 164 bei 75). Eine alte App zeigt bei mehr als 51 LEDs das statische Bild.
+- **Debug-Aktionen:** Neue BLE-Characteristic `0x3B` (`debug_action`) für E-Paper-Testseite, Panel leeren, Neuinitialisieren mit Vollrefresh, E-Paper-Werkszustand und Zurücksetzen aller Einstellungen (jeweils mit Rückfrage; Kopplung bleibt). Display-Aktionen laufen ausschließlich über die Display-Queue.
+- **Diagnose erweitert:** `0x34` liefert zusätzlich CPU-Last je Kern und Heap-Gesamtgrößen (162 Byte, Version 1; alte 152-Byte-Pakete bleiben lesbar).
+- **WebUI:** Einheitliche Anrede und „Tempo“-Beschriftung; die LED-Anzahl ist auf der Hauptseite einstellbar.
+
+**App**
+
+- **App-Update-Hinweis:** Die App liest `releases/latest` von GitHub und vergleicht die Version aus `LED-Badge-<Version>.apk` mit der installierten Version. Ist eine neuere verfügbar, klappt auf der Info-Seite unter „App-Version“ die Zeile „Update X verfügbar“ auf; ein Tipp öffnet die APK im Browser (ohne Browser wird der Link kopiert). Das Info-Symbol im LEDs-Reiter trägt dann oben rechts eine kleine rote 1. Geprüft wird beim Start, beim Öffnen der Info-Seite und bei Rückkehr in den Vordergrund; Offline-/GitHub-Fehler bleiben still.
+- **Info-Seite aufgeräumt:** Nur noch „App-Version“, Hilfe-Links und Lizenzen. Die Zeilen Firmware, Verbindung und Badge, der Zusatztext unter „Hilfe und Support“ sowie „Diagnose kopieren“ mit Text sind entfernt.
+- **Debug-Tab:** Abschnitt „Einstellungen“ mit dem Schrittregler „LED-Anzahl“ (früher im LEDs-Reiter); BLE-Latenz mit Einheit („0 Ereignisse“); Knöpfe für E-Paper- und System-Aktionen mit Rückfragen; Prozentanzeige für CPU/RAM/DMA/SPIFFS mit Absolutwert-Fallback; Werkzeuge (Log leeren, Diagnose neu laden, Bericht ohne SSID/IP/MAC kopieren).
+- **E-Paper-Vorschau:** Der Name wird gleichmäßig skaliert statt gestreckt. Eine Warnzeile erscheint, wenn der WLAN-Dienst am Badge ausgefallen ist.
+
+**Hinweise**
+
+- Ab 1.8.0 geht das Firmware-Update über die App; von 1.7.7 oder älter einmal per Kabel auf 1.8.2 flashen.
+- Der App-Update-Hinweis erscheint erst mit einer App ab 1.6.2+40 (eine ältere App kennt die Prüfung noch nicht).
+- Nicht am Gerät abgenommen: die neuen Debug-Aktionsknöpfe (T-174), die Sichtprüfung der aufgeräumten Info-Seite und des Update-Hinweises (T-175), 75 LEDs auf einer passenden Platine und der Akkubetrieb (T-167).
+
 ## 1.8.1 – 2026-12-15
 
 Firmware **1.8.1**, App **1.6.1+39** ([Release](https://github.com/Anigx/LED-Badge-ArdyMoon/releases/tag/v1.8.1)). Assets: `LED-Badge-ArdyMoon-1.8.1-full.bin`, `LED-Badge-1.6.1+39.apk`.
@@ -210,4 +234,4 @@ Firmware **1.5.6**, App **1.3.6+17** ([Release](https://github.com/Anigx/LED-Bad
 
 ## Stand
 
-Die öffentliche Version ist **1.8.1**. Die Firmware-Stände 1.6.1, 1.6.2 und 1.7.1–1.7.3 sind lokale, diagnostische Stände ohne öffentliches Release.
+Die öffentliche Version ist **1.8.2**. Die Firmware-Stände 1.6.1, 1.6.2 und 1.7.1–1.7.3 sind lokale, diagnostische Stände ohne öffentliches Release.

@@ -81,7 +81,7 @@ Die App-Version steht in `app/pubspec.yaml` und wird für Android und iOS übern
 
 - **Firmware:** eine zentrale Versionskonstante; sie steht im Boot-Log und in der WebUI.
 - **App:** `versionName`/`versionCode` aus `app/pubspec.yaml`.
-- **Release:** Tag = Firmwareversion (z. B. `v1.8.1`), App-Version im Dateinamen der APK (`LED-Badge-1.6.1+39.apk`).
+- **Release:** Tag = Firmwareversion (z. B. `v1.8.2`), App-Version im Dateinamen der APK (`LED-Badge-1.6.2+40.apk`).
 
 ## Mitwirken
 

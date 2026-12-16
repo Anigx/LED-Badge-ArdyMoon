@@ -2,7 +2,7 @@
 
 **ESP32-S3-LED-Namensschild mit 75 RGB-LEDs, 2,9″-E-Paper, WebUI und Android-App.**
 
-[**Release v1.8.0**](https://github.com/Anigx/LED-Badge-ArdyMoon/releases/latest) · Firmware **1.8.0** · App **1.6.0+38**
+[**Release v1.8.2**](https://github.com/Anigx/LED-Badge-ArdyMoon/releases/latest) · Firmware **1.8.2** · App **1.6.2+40**
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/Anigx/LED-Badge-ArdyMoon/main/assets/badge.png" alt="LED-Badge ArdyMoon" width="760">
@@ -22,13 +22,13 @@ Dieses Repository ist die **Verteilerseite**: README, Screenshots, Releases und 
 
 ## Schnellstart
 
-1. [Release v1.8.0](https://github.com/Anigx/LED-Badge-ArdyMoon/releases/latest) herunterladen: `LED-Badge-ArdyMoon-1.8.0-full.bin`.
+1. [Release v1.8.2](https://github.com/Anigx/LED-Badge-ArdyMoon/releases/latest) herunterladen: `LED-Badge-ArdyMoon-1.8.2-full.bin`.
 2. **BOOT** halten, **RESET** drücken, **BOOT** loslassen (Download-Modus).
 3. Flashen:
 
    ```bash
    pip install esptool
-   python -m esptool --chip esp32s3 -p COM5 -b 460800 write_flash --flash_mode dio 0x0 LED-Badge-ArdyMoon-1.8.0-full.bin
+   python -m esptool --chip esp32s3 -p COM5 -b 460800 write_flash --flash_mode dio 0x0 LED-Badge-ArdyMoon-1.8.2-full.bin
    ```
 
 4. **Akku anschließen**, dann einschalten. Ohne Akku startet das Badge nicht zuverlässig.
@@ -43,7 +43,8 @@ Nur für **ESP32-S3 mit 8 MB Flash**. Einzeldateien und Prüfsummen stehen im Re
 - **Effektdichte** für die sieben Funkel-Modi, **Tempo** bis 200 ms, Farbton und Sättigung stufenlos
 - **2,9″-E-Paper** mit Name, Text, Telegram-Handle und Bild; Bild-Upload aus App und WebUI
 - **WebUI im Gerät** (über das eigene WLAN `LED-Badge`) für LEDs, Netzwerk, Display und Diagnose
-- **Android-App** mit BLE-Kopplung, Live-Vorschau, Bild-Upload, QR-Code, Netzwerk, Ladelimit, Firmware-Update und Debug-Tab
+- **Android-App** mit BLE-Kopplung, Live-Vorschau, Bild-Upload, QR-Code, Netzwerk, Ladelimit, Firmware-Update, App-Update-Hinweis und Debug-Tab
+- **LED-Anzahl je Platine** (51 oder 70–75 LEDs) für Effekte, Strombudget, Boot-/Update-Kreis und Vorschau
 - **Akkuüberwachung** mit Warnstufen und Deep Sleep, **Firmware-Update aus der App** ([Firmware-Update](Firmware-Update.md))
 
 ## Hardware in Kürze
@@ -75,9 +76,9 @@ Vollständige Tabelle, Pinbelegung und bekannte Unsicherheiten: [Hardware](Hardw
 | [Firmware-Update](Firmware-Update.md) | Update aus der App, Ablauf, Voraussetzungen, Fehler |
 | [Fehlerbehebung](Fehlerbehebung.md) | Badge nicht sichtbar, WebUI, Flash-Modus, APK-Signatur, Update |
 | [Sicherheit und Grenzen](Sicherheit-und-Grenzen.md) | Offene WebUI und Firmware-Upload, Debug-APK, Lizenzstand |
-| [Changelog](Changelog.md) | Versionen 1.8.0, 1.7.7, 1.7.6, 1.7.5, 1.7.4, 1.7.0, 1.6.4, 1.6.3, 1.6.0 und früher |
+| [Changelog](Changelog.md) | Versionen 1.8.2, 1.8.1, 1.8.0, 1.7.7, 1.7.6, 1.7.5, 1.7.4, 1.7.0, 1.6.4, 1.6.3, 1.6.0 und früher |
 | [Entwicklung](Entwicklung.md) | Quelltext privat, MIT, bauen, testen |
 
 ## Stand
 
-Firmware **1.8.0** und App **1.6.0+38** sind als [Release v1.8.0](https://github.com/Anigx/LED-Badge-ArdyMoon/releases/tag/v1.8.0) veröffentlicht. Bewusst offen und in [Sicherheit und Grenzen](Sicherheit-und-Grenzen.md) benannt: WebUI und Firmware-Upload ohne Anmeldung, debug-signierte APK, Drittanbieter-Lizenzen (T-122). Der eigene Code steht unter MIT. Am zuletzt geprüften Badge war außerdem kein E-Paper-Panel verbaut ([Hardware](Hardware.md#e-paper-hinweis-zum-auslieferungsstand)).
+Firmware **1.8.2** und App **1.6.2+40** sind als [Release v1.8.2](https://github.com/Anigx/LED-Badge-ArdyMoon/releases/tag/v1.8.2) veröffentlicht. Bewusst offen und in [Sicherheit und Grenzen](Sicherheit-und-Grenzen.md) benannt: WebUI und Firmware-Upload ohne Anmeldung, debug-signierte APK, Drittanbieter-Lizenzen (T-122). Der eigene Code steht unter MIT. Am zuletzt geprüften Badge war außerdem kein E-Paper-Panel verbaut ([Hardware](Hardware.md#e-paper-hinweis-zum-auslieferungsstand)).

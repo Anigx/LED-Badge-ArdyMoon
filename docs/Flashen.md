@@ -20,10 +20,10 @@ Das Badge meldet sich jetzt als serielles Gerät. Nach dem Flashen genügt ein *
 
 ## Komplett-Image (empfohlen)
 
-Lade `LED-Badge-ArdyMoon-1.8.0-full.bin` aus dem [Release](https://github.com/Anigx/LED-Badge-ArdyMoon/releases/latest) und schreibe es an Adresse `0x0`:
+Lade `LED-Badge-ArdyMoon-1.8.2-full.bin` aus dem [Release](https://github.com/Anigx/LED-Badge-ArdyMoon/releases/latest) und schreibe es an Adresse `0x0`:
 
 ```bash
-python -m esptool --chip esp32s3 -p COM5 -b 460800 write_flash --flash_mode dio 0x0 LED-Badge-ArdyMoon-1.8.0-full.bin
+python -m esptool --chip esp32s3 -p COM5 -b 460800 write_flash --flash_mode dio 0x0 LED-Badge-ArdyMoon-1.8.2-full.bin
 ```
 
 Das Image enthält Bootloader, Partitionstabelle, Boot-Auswahl der zwei App-Partitionen und die App.
@@ -60,7 +60,7 @@ Im Release liegt `SHA256SUMS.txt`. Prüfe die Dateien vor dem Flashen:
 sha256sum -c SHA256SUMS.txt
 
 # Windows (PowerShell)
-Get-FileHash .\LED-Badge-ArdyMoon-1.8.0-full.bin -Algorithm SHA256
+Get-FileHash .\LED-Badge-ArdyMoon-1.8.2-full.bin -Algorithm SHA256
 ```
 
 Die Werte stehen in `SHA256SUMS.txt`.
@@ -69,7 +69,7 @@ Die Werte stehen in `SHA256SUMS.txt`.
 
 1. **RESET** drücken.
 2. Das Badge öffnet das WLAN `LED-Badge` (ohne Passwort).
-3. In der App unter **Info** (das „i“ im LEDs-Reiter) oder **Gerät** steht die Firmware-Version. Die WebUI erreichst du unter `http://192.168.4.1`.
+3. In der App unter **Gerät** steht die Firmware-Version. Die WebUI erreichst du unter `http://192.168.4.1`.
 4. Die App muss nach dem Flashen unter Umständen neu gekoppelt werden (MODE 6 s).
 
 Wer die Übertragung gegenprüfen will, liest den Flash-Inhalt zurück:
